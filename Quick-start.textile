@@ -16,7 +16,7 @@
 
 <p>With Git</p>
 
-<p><code>git clone http://github.com/speedmax/h2o-php.gif</code></p>
+<p><code>git clone http://github.com/speedmax/h2o-php.git</code></p>
 
 <p>With SVN </p>
 
