@@ -1,1 +1,384 @@
-Welcome to the h2o-php wiki!
+= H20 Template engine =
+
+== Introduction == 
+
+H2O is a template engine written in PHP, the template itself is a text file contains h2o syntax which can be used to generate any text based output (HTML, Javascript, CVS, XML etc..)
+
+H2O template and the engine has small footprint, it compiles into native PHP code and display.
+
+  * QuickStart
+  * [wiki:H2oReference Tags and filters References ] - the complete list .
+  * SweetReceipies
+------------------------
+
+
+== Template ==
+H2O template is a text file contains text and h2o syntax, to generate a HTML you can mix HTML with H2O syntax. In addition, H2O is capable of generating close to all kind of text contents such as html, xml, css, javascript, cvs etc...
+
+''' Example h2o template to output a HTML page'''
+{{{
+#!text/html
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+    <link rel="stylesheet" href="style.css" />
+    <title>{{ page_title }}</title>
+</head>
+<body>
+    <div id="sidebar">
+        <ul>
+        {% for title, url in links %}
+            <li><a href="{{ url }}">{{ title }}</a></li>
+        {% endblock %}
+        </ul>
+    </div>
+    <div id="content">
+        {{ page_content }}
+    </div>
+</body>
+</html>
+}}}
+
+[#Example H2O Example] below contains some sample templates and its usage.
+
+=== Syntax === 
+There is two different way to interact with h2o using either a variable or tag.
+
+ 
+''' Variable'''
+
+use a variable to output a variable.
+{{{
+#!text/html
+ {{ variable }}
+}}}
+
+''' Tag '''
+
+a tag contain statement to interact with h2o on higher level, such as 
+{{{
+#!text/html
+{% tag %}
+}}}
+
+There are more features by using in tag
+ * conditions
+ * iterations
+ * include file
+ * comments
+ * etc..
+
+Example: a html snippy showing a simple if condition to branch out template.
+{{{
+#!text/html
+ {% if page.editable %}
+
+  <textarea name="page_content">
+      {{ page.content }}
+  </textarea>
+
+ {% else %}
+
+  <div class="note">
+    This page is not editable
+  </div>
+
+ {% endif %}
+}}}
+ 
+That is it for h2o syntax, details of each feature will be described in following sections.
+
+------------------------
+
+== Variable ==
+Variables look like this: {{ variable }}. When the template engine encounters a variable, it evaluates that variable and replaces it with the result.
+
+Use a dot (.) to access attributes of a variable.
+{{{
+Behind the scenes
+
+Technically, when the template system encounters a dot, it tries the following lookups, in this order:
+
+    * Associative array lookup
+    * Attribute lookup
+    * Method call
+}}}
+
+Considering we have $person variable in application, and it looks like this.
+{{{
+#!text/x-php
+<?php
+ $person = array(
+   'name' => 'Peter Wong' ,
+   'age'  => 18,
+   'hobbies' => array('swimming', 'playing pool', 'watch tv'),
+ );
+?>
+}}}
+
+Normally in PHP you would do this. 
+{{{
+#!text/x-php
+ <p> Name : <?php echo $person['name'] ?> </p>
+ <p> Age : <?php echo $person['age'] ?> </p>
+ <p> Hobbies : <?php echo implode(', ', $person['hobbies'] ?> </p>
+}}}
+
+''' In H2O template ''' 
+{{{
+#!text/html
+ <p> Name : {{ person.name }} </p>
+ <p> Age : {{ person.age }} </p>
+ <p> Hobbies : {{ person.hobbies | join }}</p>
+}}}
+
+Simple, Readable and logical
+
+Note: Since comma ", " is the default string of join filter, but you can use {{ person.hobbies | join ", "}} to specify the string to join the list, 
+------------------------
+
+== Inheritance ==
+H2o supports template inheritance, it is very powerful and the concept is easy to understand. 
+
+Template inheritance is implemented using block, extends tag, for programmers who is familiar with object oriented principles this is easy. 
+
+{{{
+... a base skeleton template that contains all the common elements of your site and defines blocks that child templates can override.
+                                                                                                                         django
+}}}
+
+
+'''Example:'''
+
+base.html - to define the base structure of the page.
+{{{
+#!text/html
+<html>
+ <head><title> {%block title %} This is a page title {% endblock %} </title></head>
+ <body>
+ <div id="content">
+   {% block content%}
+
+       <h1> Page title </h1>
+       <p> H2O template inheritance is a powerful tool </p> 
+   {% endblock %}
+ </div>
+
+ <div id="sidebar">
+   {% block sidebar %}{% endblock %}
+ </div>
+ </body>
+</html>
+}}}
+As you can see, the base template is a typical web page using a two column layout, we defined two blocks (content, sidebar) and HTML code common across all your page.
+
+
+page.html - to define a template specific of a page.
+{{{
+#!text/html
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1> extended page </h1>
+    <p> Body of extended page</p>
+{% endblock %}
+
+{% block sidebar %}
+    Sidebar contains use links.
+{% endblock %}
+
+}}}
+
+The page.html extends base.html, now you will be able to override any block previously defined. 
+
+
+There is a very good article about template inheritance in django, in area of template inheritance h2o work exactly the same way.
+
+[http://www2.jeffcroft.com/blog/2006/feb/25/django-templates-the-power-of-inheritance/ Power of inheritance] 
+
+
+
+'''Tips'''
+ 1. if you found you have a lot of common element inside the template, it may be a good idea to put that portion of template in side a block in a base template. 
+ 1. block gives you a hook, especially useful when you are doing template inheritance. 
+ 1. When defining a block use a short and distinctive name
+
+[wiki:H2oReference#block]
+
+----------
+== Filters ==
+
+Filters to format or modified variable output. 
+{{{
+#!text/html
+  {{ page_title | capitalize }}
+}}}
+
+Filters look like this: {{ name|lower }}. This displays the value of the {{ name }} variable after being filtered through the lower filter, which converts text to lower case. Use a pipe (|) to apply a filter.
+
+Filters can be â€œchained.â€ The output of one filter is applied to the next. {{ text|escape|linebreaks }} is a common idiom for escaping text contents, then converting line breaks to <p> tags.
+
+Some filters take arguments. A filter argument looks like this: {{ bio|truncatewords 30 }}. This will display the first 30 words of the bio variable.
+
+Filter arguments that contain spaces must be quoted; for example, to join a list with commas and spaced youâ€™d use {{ list|join ", " }}.
+
+[wiki:H2oReference#Filter] below describes all h2o filters in detail.
+
+== Tags ==
+
+
+
+[wiki:H2oReference#Tags]
+
+------------------------
+== Example ==
+ === HTML === 
+''' Example h2o template to output a HTML page'''
+{{{
+#!text/html
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+    <link rel="stylesheet" href="style.css" />
+    <title>{{ page_title }}</title>
+</head>
+<body>
+    <div id="sidebar">
+        <ul>
+        {% for title, url in links %}
+            <li><a href="{{ url }}">{{ title }}</a></li>
+        {% endfor %}
+        </ul>
+    </div>
+    <div id="content">
+        {{ page_content }}
+    </div>
+</body>
+</html>
+}}}
+
+
+=== XML/RSS ===
+''' Example h2o template to output a RSS feed of all your articles'''
+{{{
+#!text/html
+ <rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>{{ rss.title }}</title>
+    <link>{{ rss.title }}</link>
+    <description>{{ rss.description }}</description>
+    <language>{{ rss.language }}</language>
+    <pubDate>{{ rss.created }}</pubDate>
+    <docs>http://blogs.law.harvard.edu/tech/rss</docs>
+    <generator>H2O</generator>
+    <managingEditor>{{ rss.user.email }}</managingEditor>
+    <webMaster>webmaster@example.com</webMaster>
+    {% for article in rss.items %} 
+    <item>
+      <title>{{ article.title }}</title>
+      <link>{{ article.url }}</link>
+      <description>{{ article.description }}</description>
+      <pubDate>{{ article.created }}</pubDate>
+      <guid>http://www.example.com/articles/view/{{ article.id }}</guid> 
+    </item>
+    {% endfor %}
+  </channel>
+</rss>
+}}}
+
+------------------------
+== Advance Topics ==
+
+=== Compilation ===
+
+
+=== Extending H2O ===
+H2O template engine has the ability to extends its feature on run time ON THE FLY, this gives you a great and flexible approach tailoring to fit your very needs without the scary experience of hacking the library itself.
+
+
+Of course, including h2o extensions in your source code is probably not a good way to organize your code. it is just a matter of putting all h2o extension into a include file. It keeps everything nice and clean
+
+
+==== Filters ====
+to create your own set of Filter is easy and fun, it is the easiest way let you to add power inside h2o template with your personal touch.
+
+Let's say, you are doing a video game website then you may want to have a filter format a rating id such as ( PG, G, M, R ) to a full rating message
+
+PHP
+{{{
+#!text/x-php
+<?php 
+ // Extends additional filters
+
+ h2o::add_filter('game_rating');
+ function game_rating($string, [optional $param1, $param2]) {
+   $ratings = array('G' => 'general audience', 
+                    'PG'=> 'parental guidance suggested', 
+                    'M'=> 'mature audidence', 
+                    'R'=>'restricted');
+   $rating = strtoupper($string);
+   if ( in_array($rating , array_keys($ratings)) {
+      return $ratings[$rate];
+   }
+   return 'unrated game';
+ }
+?>
+}}}
+
+h2o template
+{{{
+#!text/html
+... 
+  {% for index, game in games %}
+      <h1>{{ game.title }}</h1>
+      <small> {{ game.rating | game_rating }} </small>
+      <p> {{ game.description }}
+  {% endfor %}
+...
+}}}
+
+I will stop right there, this is how you can write your own reusable filters in h2o.
+
+ ==== Tags ====
+
+{{{
+#!text/x-php
+<?php 
+ // Extends additional tags
+
+ h2o::add_tag('sample', 'SampleTag');
+ class SampleTag extends TagNode {
+   function __construct($argstring, &$parser, $position){
+
+         $args = $this->parseArguments($argstring, $position);
+
+   }
+   
+   function compile(&$context, &$stream){
+         $stream->write('<p>I am happier</p>');
+   }
+ }
+?>
+}}}
+
+'''HTML'''
+{{{
+#!text/html
+
+<html>
+   <head> </head>
+   <body>
+<!--
+   This will out put, "<p>I am happier</p>"
+-->
+      {% sample %}
+   </body>
+</html>
+}}}
+=== Integration ===
+
+
+
+------------------------
