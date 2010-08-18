@@ -1,7 +1,7 @@
   <script type="text/javascript" src="http://softwaremaniacs.org/media/soft/highlight/highlight.js"></script>
   <script type="text/javascript">
-    //hljs.initHighlightingOnLoad.apply(null, hljs.ALL_LANGUAGES); 
-    initHighlightingOnLoad('html', 'css', 'ruby', 'php', 'django');
+    //hljs.initHighlightingOnLoad.apply(null, hljs. ALL_LANGUAGES); 
+    hljs.initHighlightingOnLoad('html', 'css', 'ruby', 'php', 'django');
 
   </script>
   <link rel="stylesheet" title="Sunburst" href="http://idealian.net/stylesheets/sunburst.css">
