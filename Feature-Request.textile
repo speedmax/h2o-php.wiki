@@ -4,6 +4,19 @@ Please list features you think its important and things that can improves the li
 
 h1. Proposals 
 
+h3. More filter and tag support
+
+*By Taylor Luk*
+Some of the django built-in filters/tags are very useful and h2o should support them
+
+Tags
+
+* firstof
+
+Filters
+
+* fill in your filter request here
+
 h3. Dynamic filters
 
 *By Taylor Luk*
