@@ -387,8 +387,8 @@ h4. Tags
 
 h4. Integration
 
-
 ------------------------
+
 <script type="text/javascript" src="http://softwaremaniacs.org/media/soft/highlight/highlight.js"></script>
   <script type="text/javascript">
     hljs.initHighlightingOnLoad.apply(null, hljs.ALL_LANGUAGES);
