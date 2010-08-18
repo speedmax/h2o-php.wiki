@@ -1,6 +1,6 @@
 h1. Internationalize your template
 
-h2. in your template
+h2. In template
 
 h3. trans tag
 
@@ -17,7 +17,18 @@ h3. blocktrans tag
 {% endblocktrans %}
 </code></pre>
 
+h3. Variable output tag with _() function 
+This is a alternative syntax to place translatable messages in your template, message text becomes a variable. So filters can be applied.
 
+Hello world
+<pre><code>
+{{ _("Hello world") }}
+</code></pre>
+
+Translatable string using filters.
+<pre><code>
+{{ _("Google") | links_to "http://google.com" }}
+</code></pre>
 
 h2. Organize your translation
 
