@@ -19,7 +19,7 @@ h3. blocktrans tag
 
 
 
-h2. Translation messages
+h2. Organize your translation
 
 <pre>
      myawesome_app/
