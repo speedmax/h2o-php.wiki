@@ -53,7 +53,7 @@ not
 
 *Testing data type*
 <pre>
-{% if variable is [boolean|string|integer|true|false|float|real|number|numeric|array|object|null] ] %} 
+{% if variable is boolean|string|integer|true|false|float|real|number|numeric|array|object|null]  %} 
 
 {% endif %} 
 </pre>
