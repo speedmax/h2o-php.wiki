@@ -1,6 +1,7 @@
 H2o supports internationalized templates, and translation message extraction and compilation support for h2o templates in the bundled i18n extension.
 
 h2. Quick Start
+
 There are two ways to enable i18n extension, you load the extension either in php or your template.
 
 h2o
