@@ -76,6 +76,8 @@ h2. Parsing and compiling files
 Note: Windows users
 
 Windows user needs to manually install gettext library and a few dependent scripts, I have packaged a gettext package for windows users so template parsing and compiling can be done
+
+<a href="http://h2o-template.googlecode.com/files/gettext.zip"><b>Download Gettext binary for Windows</b></a>
 </blockquote>
 
 extract messages from template to po file
