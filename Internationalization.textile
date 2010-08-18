@@ -1,4 +1,3 @@
-h1. Internationalize your template
 
 h2. In template
 
