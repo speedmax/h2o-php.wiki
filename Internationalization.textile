@@ -1,4 +1,3 @@
-
 h2. quick start
 
 
@@ -35,7 +34,7 @@ Translatable string using filters.
 <pre><code>
 {{ _("Google") | links_to "http://google.com" }}
 
-More fancy example
+// as part of argument
 {{ 'logo.gif' | image_tag height:350, width:240, alt: _("Company logo") }}
 </code></pre>
 
