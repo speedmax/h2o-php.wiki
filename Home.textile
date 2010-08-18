@@ -13,8 +13,7 @@ H2O is markup language for PHP that taken a lot of inspiration from django.
 
 h3. Documentations
 
- * [[Introduction]]
- * [[Designer guide]]
+ * [[Quick start]]
  * [[Built-in filters]]
  * [[Built-in tags]]
  * [[Caching and performance]]
