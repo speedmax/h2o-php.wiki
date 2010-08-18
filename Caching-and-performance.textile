@@ -1,6 +1,6 @@
 <h2>Performance and Caching</h2>
 
-<h2>Template Caching</h2>
+<h2>Template Cache</h2>
 <p>Caching can increase performance since it skips step of inefficient template parsing, 
 H2o caches the template objects(internal data structure of a template) and bundled
 multiple caching backend includes File, APC and memcache. </p>
