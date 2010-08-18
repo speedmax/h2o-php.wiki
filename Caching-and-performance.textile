@@ -1,6 +1,6 @@
 <h2>Performance and Caching</h2>
 
-In most cases, h2o is a fast(may not be the fastest) templating system it caches your template as soon it is parse. 
+In most cases, h2o is a fast(may not be the fastest) templating system it caches your template as soon it is parsed. 
 Performance of your template largely depends on 
 
  * The size and complexity of your template.
