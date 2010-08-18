@@ -47,8 +47,8 @@ That is awful lot of work
 Cleaner and that expensive operation perform once only.
 
 <h2>Fragments cache</h2>
-Fragments cache (also called partial output cache) is a bundled h2o extension which can cache a resource intensive 
-part of your template while the rest of the template remains dynamic
+Fragments cache (also called partial output cache) is a bundled h2o extension, it caches the rendered output of the tag body.
+It provides significant performance improvement when you output a resource intensive part while the rest of the template remains dynamic.
 
 You can load any h2o extension on the fly either in your PHP script or template.
 
