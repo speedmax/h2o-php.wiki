@@ -2,7 +2,7 @@
   <script type="text/javascript">
     hljs.initHighlightingOnLoad.apply(null, hljs.ALL_LANGUAGES);
   </script>
-  <link rel="stylesheet" title="Sunburst" href="http://softwaremaniacs.org/media/soft/highlight/styles/sunburst.css">
+  <link rel="stylesheet" title="Sunburst" href="http://idealian.net/stylesheets/sunburst.css">
 
 
 
