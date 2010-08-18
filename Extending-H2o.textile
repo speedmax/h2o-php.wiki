@@ -45,7 +45,7 @@ Tags are powerful stuff, creating a new tag allows you to
  * implement new language construct, template macros
  * consuming external resources
 
-This is favorite example of implementing a rss feed loader tag in 20 lines event and using object cache too
+This is favorite example of implementing a rss feed loader tag less than 20 lines with object caching
 
 <pre><code>
 <?php
@@ -77,9 +77,7 @@ class Load_feed_items_Tag extends H2o_Node {
             $feed = file_get_contents($this->url);
             $cache->write($this->key, $feed);
         }
-
-        $feed = new SimpleXMLElement($feed);
-        $feed = $feed->xpath('//channel/item');
+        $feed = simplexml_load_string($feed)->xpath('//channel/item');
         $context->set('feed_items', $feed);
     }
 }
