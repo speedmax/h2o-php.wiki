@@ -208,7 +208,7 @@ Block tag provides you the ability to group your template code such as html into
 
 <pre><code class="django">
 
-{% block [unqiue_name]%} 
+{% block [unique_name]%} 
 ...
 {% endblock %}
 </code></pre>
@@ -216,9 +216,9 @@ Block tag provides you the ability to group your template code such as html into
 optional syntax, give you the ability to identify a end block, it could help you to read through a clustered template.
 <pre><code class="django">
 
-{% block [unqiue_name] </code></pre>
+{% block [unique_name] </code></pre>
 ...
-{% endblock [unqiue_name] %}
+{% endblock [unique_name] %}
 </code></pre>
 
 consequently, your child template will inherit all the content of base template, also can override those portion of template. 
