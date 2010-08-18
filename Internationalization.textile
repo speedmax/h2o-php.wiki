@@ -36,23 +36,46 @@ h2. Organize your translation
 
 h2. Pluralization
 
+
+
+h2. Configuration
+
+Setting language variable to template
 <pre><code>
 <?php
    require 'h2o/h2o.php';
-
-   $lang = 'de'; // isset($_GET['lang']) ? $_GET['lang'] : 'de'
-
    $template = new H2o('templates/index.html', array(
-     'i18n' => array('locale' => $lang)
+     'i18n' => array('locale' => 'de')
    )); 
-
    echo $template->render();
 ?>
 </code></pre>
-h2. Configuration
 
 h2. Parsing and compiling files
 
+extract messages from template to po file
+<pre><code>
+<?php
+   require 'h2o/h2o.php';
+   $template = new H2o('templates/index.html', array(
+     'i18n' => array('locale' => 'de', 'extract_messages'=> true)
+
+   )); 
+   echo $template->render();
+?>
+</code></pre>
+
+compile po file into translation binary (extension .mo) file
+<pre><code>
+<?php
+   require 'h2o/h2o.php';
+   $template = new H2o('templates/index.html', array(
+     'i18n' => array('locale' => 'de', 'compile_messages'=> true)
+
+   )); 
+   echo $template->render();
+?>
+</code></pre>
 
 
 h2. 
