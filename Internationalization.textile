@@ -3,7 +3,7 @@ H2o supports internationalized templates, and translation message extraction and
 h2. Requirements
 
  * php-gettext extension
- * gettext (optional ) this is only required you want to use i18n extension to collect and compile translatable strings from your template, Linux/BSD/Mac system should includes this in your system where windows user please
+ * gettext (optional ) this is only required you want to use i18n extension to collect and compile translatable strings from your template, Linux/BSD/Mac users can ignore this since gettext should be part of your Operating System. Windows users please read following instructions.
 
 <blockquote>
 Note: Windows users
@@ -24,6 +24,7 @@ Windows user needs to manually install gettext library and a few dependent scrip
 ?>
 </code></pre>
 </blockquote>
+
 h2. Quick Start
 
 There are two ways to enable i18n extension, you load the extension either in php or your template.
