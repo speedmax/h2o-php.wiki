@@ -18,6 +18,7 @@ h3. blocktrans tag
 </code></pre>
 
 h3. Variable output tag with _() function 
+
 This is a alternative syntax to place translatable messages in your template, message text becomes a variable. So filters can be applied.
 
 Hello world
