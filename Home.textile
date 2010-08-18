@@ -219,7 +219,10 @@ Filters to format or modified variable output.
 </code>
 </pre>
 
+
 !http://wiki.shopify.com/upload/8/8c/Filterchain.jpg!
+Figure: Let me burrow a diagram from mephisto and liquid folks.. :)
+
 
 Filters look like this: <code>{{ name | lower }}</code>. This displays the value of the @{{ name }}@ variable after being filtered through the lower filter, which converts text to lower case. Use a pipe (|) to apply a filter.
 
