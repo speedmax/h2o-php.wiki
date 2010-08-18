@@ -36,7 +36,54 @@ Here is some code example of a Filter collection class, h2o::addFilter() is a st
   }
 ?>
 </code></pre>
+
 h1. Tags
+
+Tags are powerful stuff, creating a new tag allows you to 
+
+ * interact with context, parser
+ * implement new language construct
+ * consuming external resources
+
+This is favorite of implementing a rss feed loader tag
+
+<pre><code>
+<?php
+require 'h2o/h2o.php'
+
+$tpl = <<<TPL
+    {% load_feed_items http://feeds.digg.com/digg/popular.rss %}
+    {% for item in feed_items %}
+        {{ item.title | links_to item.url }}
+     {% 
+TPL;
+
+echo h2o($tpl)->render();
+
+h2o::addTag('load_feed_items');
+class Load_feed_items_Tag extends H2o_Node {
+    var $url, $cacheKey;
+
+    function __construct($argstring, $parser, $pos=0) {
+        $this->url = trim($argstring);
+        $this->cacheJey = md5($this->url);
+    }
+
+    function render($context, $stream) {
+        $cache = h2o_cache($context->options);
+
+        # try cached 
+        if (! ($feed = $cache->read($this->key))) {
+            $feed = file_get_contents($this->url);
+            $cache->write($this->key, $feed);
+        }
+
+        $feed = new SimpleXMLElement($feed);
+        $feed = $feed->xpath('//channel/item');
+        $context->set('feed_items', $feed);
+    }
+}
+</code></pre>
 
 
 h1. Extensions
