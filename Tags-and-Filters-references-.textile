@@ -1,28 +1,24 @@
 
 
-[[PageOutline]]
+h1. Tags
 
-= Tags =
-
-== if ==
+h2. if
 The if tag is very similar to the if statement in procedural programming. In h2o you can use the if tag to test either a
 variable, string or numbers. It is designed to do simple tests to branch out display content.  
 
-'''Syntax''' 
-{{{ 
-#!text/html
+*Syntax*
+<pre><code class="django">
 {% if true  %} 
 
 {% else %} 
 
 {% endif %} 
 }}} 
+/code></pre>
 
-
-'''Example'''
+*Example*
 A good usage of branching display content, use white space, comment
-{{{  
-#!text/html
+<pre><code class="django">
 <div class="person female"> 
 
   {% if person.age > 17 %}         {* Adult *} 
@@ -32,52 +28,47 @@ A good usage of branching display content, use white space, comment
   {% endif %} 
 
 </div> 
-}}} 
+</code></pre>
 
 
 Expression can be join by following keywords 
-{{{ 
+<pre>
 and 
 or 
 not 
 !         - shortcut to not 
-}}} 
+</pre>
 
-'''Comparision''' 
-{{{ 
+*Comparision* 
+<pre>
 <     - less than 
 >     - greater than 
 >=    - equal or greater than 
 <=    - equal or less than 
 =     - equal 
 !=    - not equal 
-}}} 
+</pre>
 
-'''Testing data type'''  
-{{{ 
-#!text/html
+*Testing data type*
+<pre>
 {% if variable is [boolean|string|integer|true|false|float|real|number|numeric|array|object|null] ] %} 
 
 {% endif %} 
-}}} 
+</pre>
 
-'''Limitation'''  
-{{{ 
-if tag does not support expression grouping, ifelse or if else statements, function calls for good reason,  
-it is designed to encourage you to do the right thing :), so keep it simple and tight 
-}}} 
+*Limitation*
 
+* if tag does not support expression grouping, ifelse or if else statements, function calls for good reason,  
+* it is designed to encourage you to do the right thing :), so keep it simple and tight 
 
+*Recommendations*
+* It is recommended to use if statement to branch out the display content, but keep the logic simple and atomic 
+* If you are seeing the if statement is scattered all over the document then it is time think about:
+   * Simplifying some of the logic into smaller and manageable chunk;
+   * Are you abusing display logic to do your business logic;
+   * Split them into a separate and reusable template file, "one template file role them all is very very very wrong"
 
-'''Recommendations''' 
-
- * It is recommended to use if statement to branch out the display content, but keep the logic simple and atomic 
- * If you are seeing the if statement is scattered all over the document then it is time think about:
-    * Simplifying some of the logic into smaller and manageable chunk;
-    * Are you abusing display logic to do your business logic;
-    * Split them into a separate and reusable template file, "one template file role them all is very very very wrong"
-
-----
+-----------------
 
 
 == for == 
