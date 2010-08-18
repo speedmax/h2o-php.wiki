@@ -1,4 +1,3 @@
-
 h2. In template
 
 h3. trans tag
@@ -69,6 +68,11 @@ Setting language variable to template
 </code></pre>
 
 h2. Parsing and compiling files
+
+<blockquote>
+Note: Windows users
+
+</blockquote>
 
 extract messages from template to po file
 <pre><code>
