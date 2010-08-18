@@ -11,13 +11,15 @@ H2O is markup language for PHP that taken a lot of inspiration from django.
  * Bundled rich set of filters and tags for string formatting, HTML helpers and 
    internationalization. 
 
+h3. Documentations
+
  * [[Introduction]]
  * [[Designer guide]]
  * [[Built-in filters]]
  * [[Built-in tags]]
  * [[Caching and performance]]
-[[Internationalization]]
-[[Extending H2o]]
+ * [[Internationalization]]
+ * [[Extending H2o]]
 
 
 <script type="text/javascript" src="http://softwaremaniacs.org/media/soft/highlight/highlight.js"></script>
