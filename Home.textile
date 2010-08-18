@@ -2,6 +2,7 @@
   <script type="text/javascript">
     hljs.initHighlightingOnLoad.apply(null, hljs.ALL_LANGUAGES);
   </script>
+  <link rel="stylesheet" title="Sunburst" href="http://softwaremaniacs.org/media/soft/highlight/styles/sunburst.css">
 
 
 
@@ -23,7 +24,7 @@ H2O template is a text file contains text and h2o syntax, to generate a HTML you
 
 **Example: h2o template to output a HTML page**
 <pre>
-<code class="text/html">
+<code class="django">
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
     "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
@@ -147,6 +148,7 @@ Template inheritance is implemented using block, extends tag, for programmers wh
 
 bq. ... a base skeleton template that contains all the common elements of your site and defines blocks that child templates can override.
                                                                                                                          ---  django
+
 
 
 *Example:*
