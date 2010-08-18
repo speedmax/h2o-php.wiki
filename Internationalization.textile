@@ -1,0 +1,44 @@
+h1. Internationalize your template
+
+h2. in your template
+
+h3. trans tag
+
+<pre><code>
+{% trans "hello world" %}
+</code></pre>
+
+h3. blocktrans tag
+
+<pre><code>
+{% blocktrans %}
+In computing, internationalization and localization are means of adapting computer 
+software to different languages and regional differences. 
+{% endblocktrans %}
+</code></pre>
+
+
+
+h2. Translation messages
+
+<pre>
+     myawesome_app/
+        templates/
+            layouts/
+            index.html
+            locale/
+                fr/
+                    LC_MESSAGES/
+                        messages.po
+                de/
+</pre>
+
+
+h2. Pluralization
+
+
+h2. Parsing and compiling files
+
+
+
+h2. 
