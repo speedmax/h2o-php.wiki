@@ -11,7 +11,7 @@ H2O is a template engine written in PHP, the template itself is a text file cont
 H2O template and the engine has small footprint, it compiles into native PHP code and display.
 
 * QuickStart
-* [[TagsAndFiltersReferences]] - the complete list .
+* [[Tags and Filters references]] - the complete list .
 * SweetReceipies
 
 h2. Template
