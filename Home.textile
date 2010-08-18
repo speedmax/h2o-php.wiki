@@ -138,7 +138,7 @@ H2o supports template inheritance, it is very powerful and the concept is easy t
 
 Template inheritance is implemented using block, extends tag, for programmers who is familiar with object oriented principles this is easy. 
 
-q. ... a base skeleton template that contains all the common elements of your site and defines blocks that child templates can override.
+bq. ... a base skeleton template that contains all the common elements of your site and defines blocks that child templates can override.
                                                                                                                          django
 
 
