@@ -26,16 +26,22 @@ h2. Organize your translation
         templates/
             layouts/
             index.html
-            locale/
+            <b>locale/
                 fr/
                     LC_MESSAGES/
                         messages.po
-                de/
+                de/</b>
 </pre>
 
 
 h2. Pluralization
 
+<pre><code>
+<?php
+   
+?>
+</code></pre>
+h2. Configuration
 
 h2. Parsing and compiling files
 
