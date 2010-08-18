@@ -74,7 +74,7 @@ When h2o context object encounters a dot (.), this will be the lookup order.
 <ol>
 <li>key of associative array</li>
 <li>array-index</li>
-<li>array virtual attributes<li>
+<li>array virtual attributes</li>
 <li>object attribute</li>
 <li>object method call</li>
 </ol>
@@ -117,7 +117,7 @@ character after a variable will apply a filter.</p>
 <p><strong>Filter chaining</strong></p>
 
 <p><img src="http://wiki.shopify.com/upload/8/8c/Filterchain.jpg" alt="filter chaining" /> <br />
-Let me borrow the image from liquid template</p>
+(Image borrowed from liquid template)</p>
 
 <p>You can chain multiple filters together and use a pipe ( | ) character to separate 
 them. <code>{{ document.body|escape|nl2br }}</code></p>
