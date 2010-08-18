@@ -8,7 +8,7 @@
 
 <h2>Getting started</h2>
 
-<h3>Getting h2o</h3>
+<h3>Getting H2o</h3>
 
 <p>Download</p>
 
@@ -36,8 +36,8 @@
     h2o/
 </code></pre></li>
 <li><p>use <code>require 'h2o/h2o.php'</code> in your php statement to include h2o library</p></li>
-<li>Below is a quick start code example to get you kick started</li>
-<li>Checkout the example and specs if you are in the mood for exploring</li>
+<li>Below is a quick start code example to get you started.</li>
+<li>Checkout the example and specs if you are in the mood for exploring.</li>
 </ol>
 
 <p><em>templates/index.html</em></p>
