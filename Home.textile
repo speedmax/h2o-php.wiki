@@ -236,8 +236,9 @@ h2. Tags
 [wiki:H2oReference#Tags]
 
 ------------------------
-== Example ==
- === HTML === 
+h2. Example
+
+h3. HTML
 
 *Example h2o template to output a HTML page*
 <pre>
