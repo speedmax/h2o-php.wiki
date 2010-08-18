@@ -81,9 +81,9 @@ When h2o context object encounter a dot (.) this will be the lookup order.
 
 virtual attributes are some syntactic sugar for array
 <pre><code>
-{{ items.length }}     // returns number of items
-{{ items.size }}        // returns number of items
-{{ items.first }}         // access the first item in array
+{{ items.length }}     // number of items
+{{ items.size }}        // number of items
+{{ items.first }}         // access first item in array
 {{ items.last }}         // access last item in array
 </code></pre>
 
