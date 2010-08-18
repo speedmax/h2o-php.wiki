@@ -42,25 +42,24 @@ H2O template is a text file contains text and h2o syntax, to generate a HTML you
 
 [#Example H2O Example] below contains some sample templates and its usage.
 
-=== Syntax === 
+h3. Syntax
+
 There is two different way to interact with h2o using either a variable or tag.
 
  
-''' Variable'''
+**Variable'**
 
 use a variable to output a variable.
-{{{
-#!text/html
+<pre>
  {{ variable }}
-}}}
+</pre>
 
-''' Tag '''
+**Tag**
 
 a tag contain statement to interact with h2o on higher level, such as 
-{{{
-#!text/html
+<pre>
 {% tag %}
-}}}
+</pre>
 
 There are more features by using in tag
  * conditions
