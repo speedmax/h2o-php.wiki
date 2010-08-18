@@ -1,0 +1,32 @@
+<h2>Performance and Caching</h2>
+
+<p>Caching can increase performance since it skips step of inefficient template parsing, 
+H2o caches the template objects(internal data structure of a template) and bundled
+multiple caching backend includes File, APC and memcache.</p>
+
+<h3>File cache</h3>
+
+<p>By default h2o uses file cache to store template objects, change h2o option <code>cache_dir</code> to where you 
+want to store template cache (ie: /tmp).</p>
+
+<pre><code><?php
+    $template = new H2o('homepage.tpl', array(
+        'cache' => 'file',
+        'cache_dir' => '/tmp'
+    ));
+?>
+</code></pre>
+
+<h3>APC cache</h3>
+
+<p>APC is a opt-code cache php extension that also provides a robust object cache, 
+and the performance is generally 10-30% faster than file caching. </p>
+
+<pre><code><?php
+    $template = new h2o('homepage.tpl', array('cache' => 'apc'));
+?>
+</code></pre>
+
+<h3>Memcache</h3>
+
+<p>currently not implemented</p>
