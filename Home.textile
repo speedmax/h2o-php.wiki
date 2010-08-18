@@ -87,25 +87,23 @@ There are more features by using in tag
  
 That is it for h2o syntax, details of each feature will be described in following sections.
 
-------------------------
 
-== Variable ==
-Variables look like this: {{ variable }}. When the template engine encounters a variable, it evaluates that variable and replaces it with the result.
+
+h2. Variable
+
+Variables look like this: <code>{{ variable }}</code>. When the template engine encounters a variable, it evaluates that variable and replaces it with the result.
 
 Use a dot (.) to access attributes of a variable.
-{{{
-Behind the scenes
 
+*Behind the scenes*
 Technically, when the template system encounters a dot, it tries the following lookups, in this order:
+* Associative array lookup
+* Attribute lookup
+* Method call
 
-    * Associative array lookup
-    * Attribute lookup
-    * Method call
-}}}
 
 Considering we have $person variable in application, and it looks like this.
-{{{
-#!text/x-php
+<pre>
 <?php
  $person = array(
    'name' => 'Peter Wong' ,
@@ -113,38 +111,35 @@ Considering we have $person variable in application, and it looks like this.
    'hobbies' => array('swimming', 'playing pool', 'watch tv'),
  );
 ?>
-}}}
+</pre>
 
 Normally in PHP you would do this. 
-{{{
-#!text/x-php
+<pre>
  <p> Name : <?php echo $person['name'] ?> </p>
  <p> Age : <?php echo $person['age'] ?> </p>
  <p> Hobbies : <?php echo implode(', ', $person['hobbies'] ?> </p>
-}}}
+</pre>
 
-''' In H2O template ''' 
-{{{
-#!text/html
+*In H2O template*
+<code>
  <p> Name : {{ person.name }} </p>
  <p> Age : {{ person.age }} </p>
  <p> Hobbies : {{ person.hobbies | join }}</p>
-}}}
+</code>
 
 Simple, Readable and logical
 
-Note: Since comma ", " is the default string of join filter, but you can use {{ person.hobbies | join ", "}} to specify the string to join the list, 
-------------------------
+q. Note: Since comma ", " is the default string of join filter, but you can use {{ person.hobbies | join ", "}} to specify the string to join the list, 
 
-== Inheritance ==
+
+h2. Inheritance
+
 H2o supports template inheritance, it is very powerful and the concept is easy to understand. 
 
 Template inheritance is implemented using block, extends tag, for programmers who is familiar with object oriented principles this is easy. 
 
-{{{
-... a base skeleton template that contains all the common elements of your site and defines blocks that child templates can override.
+q. ... a base skeleton template that contains all the common elements of your site and defines blocks that child templates can override.
                                                                                                                          django
-}}}
 
 
 '''Example:'''
