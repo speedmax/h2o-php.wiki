@@ -5,11 +5,33 @@
 H2o caches the template objects(internal data structure of a template) and bundled
 multiple caching backend includes File, APC and memcache. </p>
 
-<p>Cached template IS still dynamic which means you can render cached template with different variable context or dataset</p>
+<p>Cached template IS still dynamic which means you can render cached template with different variable context or data set</p>
 
+<h2>Variable cache</h2>
+A very nice side effect of "with" tag which offers a way to create in shortcut variable in template also provide in-template variable cache
+
+Lets say you have a project object that associated with many tasks, a tasks belongs to a owner. and you want to get the owner's first name and email in template right?
+
+<pre><code>
+{{ project.tasks.first.owner.full_name }}
+{{ project.tasks.first.owner.email }}
+</code></pre>
+
+That is awful lot of work 
+ 1. for your finger
+ 1. for your database to get that full name
+ 1. for h2o to perform context lookup to resolve that variable name into the value you want. 
+
+<h3>Variable cache in action</h3>
+<pre><code>
+{% with project.tasks.first.owner as task_owner %}
+    {{ task_owner.full_name }} - {{ task_owner.email }}
+{% endwith %}
+</code></pre>
+Cleaner and that expensive operation perform once only.
 
 <h2>Fragments cache</h2>
-Fragments cache (also called partial output cache) is a bundled h2o extension which can cache a resource indensive 
+Fragments cache (also called partial output cache) is a bundled h2o extension which can cache a resource intensive 
 part of your template while the rest of the template remains dynamic
 
 You can load any h2o extension on the fly either in your PHP script or template.
@@ -32,7 +54,7 @@ Cache a expensive operation and auto expire in 30 seconds
 {% endcache %}
 </code></pre>
 
-Note : as you can see, cache extension can be load in template or in your php script, view [[H2o extensions]] for details about h2o extensions.
+Note: As you can see, cache extension can be load in template or in your PHP script, view [[H2o extensions]] for details about h2o extensions.
 
 <h2>Cache backends</h2>
 <h3>File cache</h3>
@@ -50,7 +72,7 @@ want to store template cache (ie: /tmp).</p>
 
 <h3>APC cache</h3>
 
-<p>APC is a opt-code cache php extension that also provides a robust object cache, 
+<p>APC is a opt-code cache PHP extension that also provides a robust object cache, 
 and the performance is generally 10-30% faster than file caching. </p>
 
 <pre><code><?php
