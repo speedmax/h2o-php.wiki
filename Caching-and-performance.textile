@@ -22,7 +22,7 @@ That is awful lot of work
  1. for your database to get that full name
  1. for h2o to perform context lookup to resolve that variable name into the value you want. 
 
-<h3>Variable cache in action</h3>
+<b>Variable cache in action</b>
 <pre><code>
 {% with project.tasks.first.owner as task_owner %}
     {{ task_owner.full_name }} - {{ task_owner.email }}
