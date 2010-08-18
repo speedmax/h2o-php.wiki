@@ -104,7 +104,17 @@ h2o-i18n extension require a <code>locale/</code> folder in your searchpath, cre
 
 h2. Pluralization
 
-coming soon
+<pre><code>
+
+{% blocktrans users %}
+ There is {{ users.length }} user
+{% plural %}
+ There are {{ users.length }} users
+{% endblocktrans %}
+
+
+</code></pre>
+
 
 h2. Configuration
 
