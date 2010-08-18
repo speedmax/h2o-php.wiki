@@ -71,7 +71,7 @@ There are more features by using in tag
 * etc..
 
 **Example: a html snippy showing a simple if condition to branch out template.**
-<pre>
+<pre><code class="django">
  {% if page.editable %}
 
   <textarea name="page_content">
@@ -85,7 +85,7 @@ There are more features by using in tag
   </div>
 
  {% endif %}
-</pre>
+</code></pre>
 
 That is it for h2o syntax, details of each feature will be described in following sections.
 
