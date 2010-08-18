@@ -70,11 +70,15 @@ not
    * Are you abusing display logic to do your business logic;
    * Split them into a separate and reusable template file, "one template file role them all is very very very wrong"
 
------------------
+---------------------------------------------------------------------------------------------------------------------------------------------------------
 
 
-== for == 
-The only loop construct. 
+h2. for
+
+This is the only loop construct in h2o template.
+bq. loop is a sequence of commands that is executed repeatedly 
+Wikipedia
+
 The for tag is a very powerful construct to iterate or loop through the content of a object, regardless if it is an array, a dictionary(associative array), or an object.
 
 Syntax
