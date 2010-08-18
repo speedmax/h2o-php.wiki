@@ -1,6 +1,6 @@
 h1. Feature Request
-Please list features you think its important and things that can improves the library 
 
+Please list features you think its important and things that can improves the library 
 
 h1. Proposals 
 
