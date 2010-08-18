@@ -107,23 +107,24 @@ $persons => array(
 
 outputs
 <pre>
-       1. Peter White - 16 years old
-       2. Dr ABC - 56 years old
+1. Peter White - 16 years old
+2. Dr ABC - 56 years old
 </pre>
 
 
 Lets have another try...
 
-<pre>
-	$keywords = array('SEO friendly', 'markets', 'widget king'
-</pre>
+<pre><code class="php">
+<?php
+$keywords = array('SEO friendly', 'markets', 'widget king');
+?>
+</code></pre>
 
 <pre><code class="django">
 <meta name="keywords", value="
-  {% for keyword in keywords %}
-     {{ keyword }} {%if !loop.last %}, {% endif %}
-  {% endfor %}
-" />
+  {% for term in keywords %}
+     {{ term }} {%if !loop.last %},{% endif %}
+  {% endfor %}" />
 </code></pre>
 
 The "loop" variable will be discussed later.
@@ -189,6 +190,7 @@ Example
 * Loop variable only works for two level of nested loop, I won't implement them. We are making web pages not 3D games.
 
 *Summery*
+
 It's a very powerful and easy feature, Just imagine 
   1. you load a SimpleXML with any xml/rss/atom document, and for tag prints em all.
   2. you load a query a database with either object or aray data, and for tag prints em all.
