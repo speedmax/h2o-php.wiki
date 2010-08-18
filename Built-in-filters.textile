@@ -1,0 +1,312 @@
+h1. Filter reference
+
+Here is a list of built-in filters in h2o.
+
+
+h3. lower
+convert variable to lower case. 
+
+<code>
+{{ 'Upper CASE ' | lower }}
+// outputs "upper case"
+</code>
+
+-----
+
+h3. upper 
+convert variable to upper case. 
+<pre><code class="django">
+{{ 'lower case' | upper }}
+// outputs "UPPER CASE"
+</code></pre>
+
+-----
+
+h3. capitalize 
+Capitalize a value. The first character will be uppercase, all others lowercase.
+
+<pre><code class="django">
+{{ 'page title' | capitalize }}
+// outputs "Page Title"
+</code></pre>
+
+-----
+
+h3. capfirst  
+capitalize the first character of the string
+
+-----
+
+h3. trim 
+remove leading and trailing spaces. 
+
+<pre><code class="django">
+{{ '  example text  ' | trim }}
+// outputs "example text"
+</code></pre>
+-----
+
+h3. length 
+the number of item in a collection or the length of a string. 
+
+String
+<pre><code class="django">
+{{ 'good morning' | length }}
+//outputs "12"
+</code></pre>
+
+Object or Array 
+(list of page comments)
+<pre><code class="django">
+/*
+ $page = array('comments'=> array('good thinking', 'i can do better'));
+
+*/
+
+{{ page.comments | length }}
+// outputs "2"
+</code></pre>
+-----
+
+h3. wordwrap  
+returns string wrapped after 75 characters
+
+-----
+
+h3. default 
+set default value if variable is undefined
+
+<pre><code class="django">
+// let's say we haven't define $page['description'] yet
+{{ page.description | default "page has no description" }}
+
+// outputs "page has no description"
+</code></pre>
+
+-----
+
+h3. escape  
+syntax: escape [boolean]
+Convert special characters to HTML entities. 
+
+if second parameter is set true, it will also convert single and double quotes ("), (') to HTML entities.
+
+-----
+
+h3. e 
+ alias to escape
+-----
+
+h3. truncate  
+
+return the truncated version of the string, first parameter will be the length (default:50), second parameter is string to be append at the end other than ellipsis ( default: "...") 
+
+-----
+
+
+h3. strip_tags  
+
+remove all html or markup tags such as script, style, comments and return the readable text content. PHP's strip_tags is only doing half.
+
+-----
+
+h3. limitwords  
+syntax: limitwords [limit = 50] [ending = "..."]
+
+return only [limit] (default:50) number of words and append with a ellipsis[ending] (default: "...")
+
+
+-----
+
+
+h3. linebreaks  
+ syntax : linebreaks [format = "p"]
+ parameter: 
+       format - "p" or "br"
+
+ convert linebreaks in windows, macintosh and unix/linux ("
+?
+") into [format] tag, 
+
+-----
+
+
+h3. nl2br  
+ convert newline to <br/>
+
+ alias to [#linebreaks]
+
+-----
+
+h3. nl2pbr  
+ convert newline to <p>
+
+ alias to [#linebreaks]
+-----
+
+
+h3. numberformat 
+syntax:
+numberformat [decimals], [decimal_point_string], [thausands_seperator]
+
+
+alias to PHP number_format() function.
+ ( float $number [, int $decimals [, string $dec_point, string $thousands_sep]] )
+<pre><code class="django">
+{{ 125 | numberformat 3 }}
+// ouputs "125.000"
+</code></pre>
+-----
+
+h3. moneyformat  
+depreciated : use currency instead
+-----
+
+h3. currency  
+syntax:
+  currency [currency = "USD"] [decimal] [parenthesis_for_negative]
+
+format a numeric value to currency
+
+
+-----
+
+
+h3. date  
+ syntax: date "[datetime_format]"
+Returns a string formatted according to the given format string using the given integer timestamp or the current time if no timestamp is given.
+
+ [datetime_format] is the same as PHP date()  function http://www.php.net/date
+-----
+
+h3. relative_date 
+
+ if timestamp is within 7 days.
+ this will format timestamp to relative date in words, eg: today, yesterday, 2 days ago.
+
+  otherwise this will return to [#date]
+-----
+
+h3. relative_time  
+ syntax: relative_time
+
+ if timstamp is today,  this will format timestamp to relative time in words. eg: 10 minutes ago, 5 hours ago
+
+ otherwise this will return to [#date]
+
+
+-----
+
+h3. relative_datetime 
+ if timestamp is today return [#relative_time]
+
+ if timestamp is within 7 days return [#relative_date]
+
+ otherwise return [#date]
+
+-----
+
+h3. filesize 
+ filesize will format numeric number of bytes into "human-readable" file size (eg: KB, MB, GB, TB ... )
+
+-----
+
+
+
+h3. first  
+ return the first element of a array/list/dictionary
+<pre><code class="django">
+ /*
+   $lucky_numbers = array( 12, 25, 33, 45);
+ */
+ {{ lucky_numbers | first }}
+
+ //outputs 12
+</code></pre>
+-----
+
+h3. last  
+ return the last element of a array/list/dictionary
+<pre><code class="django">
+ /*
+   $lucky_numbers = array( 12, 25, 33, 45);
+ */
+ {{ lucky_numbers | last }}
+
+ //outputs 45
+</code></pre> 
+-----
+
+h3. join  
+syntax: join ", "
+
+join a array/list variable with [delimitor] 
+
+<pre><code class="django">
+/*
+ $sports = array('swimming', 'football', 'running'); 
+*/
+{{ sports | join }}
+
+//outputs "swimming, football, running"
+</code></pre>
+-----
+
+
+h3. urlencode 
+encode string or associative array into url friendly string or query string.
+
+String
+<pre><code class="django">
+   {{ 'peter chan' | urlencode }}
+   //outputs "peter%20chan"
+</code></pre>
+
+Associative array or Dictionary
+<pre><code class="django">
+/*
+   $search_params = array('name'=>'peter chan', 'mode'=>'person_search');
+*/
+
+{{ search_params | urlencode }}
+// outputs "name=peter%20chan&mode=person_search"
+</code></pre>
+
+-----
+
+
+h3. hyphenize  
+
+ format string into URL and SEO friendly URLS, convert white space and non-alphanumeric character into hyphen, all lower cased
+
+<pre><code class="django">
+ {{ "blog post : Search Engine Optimist offers free service !" | hyphenize }}
+ // outputs "blog-post-search-engine-optimist-offers-free-service"
+</code></pre>
+-----
+
+h3. urlize  
+syntax: urlize [truncate = false]
+
+parameter: 
+      truncate - optional interger to truncate the link
+Converts URLs in plain text into clickable links.
+
+<pre><code class="django">
+{{ "http://www.yahoo.com" | urlize }}
+// outputs "<a href='http://www.yahoo.com'>http://www.yahoo.com</a>"
+
+{{ "http://www.google.com/webmaster/guidline.html" | urlize 30 }}
+// outputs "<a href='http://www.google.com/webmaster/guidline.html'>http://www.google.com/webmaste...</a>"
+</code></pre>
+
+
+-----
+
+
+
+
+  <script type="text/javascript" src="http://softwaremaniacs.org/media/soft/highlight/highlight.js"></script>
+  <script type="text/javascript">
+  initHighlightingOnLoad();
+  </script>
