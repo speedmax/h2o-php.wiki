@@ -66,7 +66,7 @@ class Load_feed_items_Tag extends H2o_Node {
 
     function __construct($argstring, $parser, $pos=0) {
         $this->url = trim($argstring);
-        $this->cacheJey = md5($this->url);
+        $this->cacheKey = md5($this->url);
     }
 
     function render($context, $stream) {
