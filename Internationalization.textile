@@ -3,7 +3,7 @@ H2o supports internationalized templates, and translation message extraction and
 h2. Requirements
 
  * php-gettext extension
- * gettext (optional ) this is required 
+ * gettext (optional ) this is only required you want to use i18n extension to collect and compile translatable strings from your template.
 
 h2. Quick Start
 
@@ -104,7 +104,19 @@ Note: Windows users
 
 Windows user needs to manually install gettext library and a few dependent scripts, I have packaged a gettext package for windows users so template parsing and compiling can be done
 
-<a href="http://h2o-template.googlecode.com/files/gettext.zip"><b>Download Gettext binary for Windows</b></a>
+1. <a href="http://h2o-template.googlecode.com/files/gettext.zip"><b>Download Gettext binary for Windows</b></a>
+
+2. Windows user will need to specify location of gettext binary you download
+
+<pre><code>
+<?php
+   require 'h2o/h2o.php';
+   $template = new H2o('templates/index.html', array(
+     'i18n' => array('gettext_path' => 'gettext/bin')
+   )); 
+   echo $template->render();
+?>
+</code></pre>
 </blockquote>
 
 extract messages from template to po file
@@ -113,7 +125,6 @@ extract messages from template to po file
    require 'h2o/h2o.php';
    $template = new H2o('templates/index.html', array(
      'i18n' => array('locale' => 'de', 'extract_messages'=> true)
-
    )); 
    echo $template->render();
 ?>
