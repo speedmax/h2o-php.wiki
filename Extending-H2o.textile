@@ -51,7 +51,6 @@ This is favorite example of implementing a rss feed loader tag less than 20 line
 <?php
 require 'h2o/h2o.php'
 
-h2o::addTag('load_feed_items');
 class Load_feed_items_Tag extends H2o_Node {
     var $url, $cacheKey;
 
@@ -64,14 +63,16 @@ class Load_feed_items_Tag extends H2o_Node {
         $cache = h2o_cache($context->options);
 
         # try cached 
-        if (! ($feed = $cache->read($this->key))) {
+        if (! ($feed = $cache->read($this->cacheKey))) {
             $feed = file_get_contents($this->url);
-            $cache->write($this->key, $feed);
+            $cache->write($this->cacheKey, $feed);
         }
         $feed = simplexml_load_string($feed)->xpath('//channel/item');
         $context->set('feed_items', $feed);
     }
 }
+
+h2o::addTag('load_feed_items');
 
 # Template part
 $tpl = <<<TPL
