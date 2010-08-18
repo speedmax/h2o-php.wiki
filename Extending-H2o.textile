@@ -10,7 +10,7 @@ echo h2o('{{ user.email | avator | image_tag')->render(compact('user'));
 ?>
 
 h2o::addFilter('avator');
-functino avator($email) {
+function avator($email) {
     return "http://gravator.com/api?email=".md5($email);
 }
 ?>
