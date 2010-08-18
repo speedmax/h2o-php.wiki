@@ -6,12 +6,14 @@ h1. Proposals
 
 h3. More filter and tag support
 
-*By Taylor Luk*
+*By Taylor Luk, bjornpost*
 Some of the django built-in filters/tags are very useful and h2o should support them
 
 Tags
 
 * firstof
+* for ... empty
+* ifchanged
 
 Filters
 
