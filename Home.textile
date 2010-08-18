@@ -121,11 +121,11 @@ Normally in PHP you would do this.
 </pre>
 
 *In H2O template*
-<code>
+<pre>
  <p> Name : {{ person.name }} </p>
  <p> Age : {{ person.age }} </p>
  <p> Hobbies : {{ person.hobbies | join }}</p>
-</code>
+</pre>
 
 Simple, Readable and logical
 
@@ -139,14 +139,13 @@ H2o supports template inheritance, it is very powerful and the concept is easy t
 Template inheritance is implemented using block, extends tag, for programmers who is familiar with object oriented principles this is easy. 
 
 bq. ... a base skeleton template that contains all the common elements of your site and defines blocks that child templates can override.
-                                                                                                                         django
+                                                                                                                         ---  django
 
 
-'''Example:'''
+*Example:*
 
 base.html - to define the base structure of the page.
-{{{
-#!text/html
+<pre>
 <html>
  <head><title> {%block title %} This is a page title {% endblock %} </title></head>
  <body>
@@ -163,13 +162,12 @@ base.html - to define the base structure of the page.
  </div>
  </body>
 </html>
-}}}
+</pre>
 As you can see, the base template is a typical web page using a two column layout, we defined two blocks (content, sidebar) and HTML code common across all your page.
 
 
 page.html - to define a template specific of a page.
-{{{
-#!text/html
+<pre>
 {% extends 'base.html' %}
 
 {% block content %}
@@ -181,26 +179,26 @@ page.html - to define a template specific of a page.
     Sidebar contains use links.
 {% endblock %}
 
-}}}
+</pre>
 
 The page.html extends base.html, now you will be able to override any block previously defined. 
 
 
 There is a very good article about template inheritance in django, in area of template inheritance h2o work exactly the same way.
 
-[http://www2.jeffcroft.com/blog/2006/feb/25/django-templates-the-power-of-inheritance/ Power of inheritance] 
+"Power of inheritance":http://www2.jeffcroft.com/blog/2006/feb/25/django-templates-the-power-of-inheritance/ Power of inheritance
 
 
 
-'''Tips'''
- 1. if you found you have a lot of common element inside the template, it may be a good idea to put that portion of template in side a block in a base template. 
- 1. block gives you a hook, especially useful when you are doing template inheritance. 
- 1. When defining a block use a short and distinctive name
+*Tips*
+# if you found you have a lot of common element inside the template, it may be a good idea to put that portion of template in side a block in a base template. 
+# block gives you a hook, especially useful when you are doing template inheritance. 
+# When defining a block use a short and distinctive name
 
 [wiki:H2oReference#block]
 
 ----------
-== Filters ==
+h2. Filters
 
 Filters to format or modified variable output. 
 {{{
