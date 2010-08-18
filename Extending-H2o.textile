@@ -45,7 +45,7 @@ Tags are powerful stuff, creating a new tag allows you to
  * implement new language construct
  * consuming external resources
 
-This is favorite of implementing a rss feed loader tag
+This is favorite example of implementing a rss feed loader tag
 
 <pre><code>
 <?php
