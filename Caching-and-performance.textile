@@ -13,8 +13,10 @@ A very nice side effect of "with" tag which offers a way to create in shortcut v
 Lets say you have a project object that associated with many tasks, a tasks belongs to a owner. and you want to get the owner's first name and email in template right?
 
 <pre><code>
-{{ project.tasks.first.owner.full_name }}
-{{ project.tasks.first.owner.email }}
+<div id="owner_info">
+    <strong>{{ project.tasks.first.owner.full_name }}</strong>
+     <small>{{ project.tasks.first.owner.email }}</small>
+</div>
 </code></pre>
 
 That is awful lot of work 
@@ -24,8 +26,11 @@ That is awful lot of work
 
 <b>Variable cache in action</b>
 <pre><code>
-{% with project.tasks.first.owner as task_owner %}
-    {{ task_owner.full_name }} - {{ task_owner.email }}
+{% with project.tasks.first.owner as owner %}
+<div id="owner_info">
+    <strong>{{ owner.full_name }}</strong>
+     <small>{{ owner.email }}</small>
+</div>
 {% endwith %}
 </code></pre>
 Cleaner and that expensive operation perform once only.
