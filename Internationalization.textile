@@ -12,8 +12,8 @@ h3. blocktrans tag
 
 <pre><code>
 {% blocktrans %}
-In computing, internationalization and localization are means of adapting computer 
-software to different languages and regional differences. 
+    In computing, internationalization and localization are means of adapting computer 
+    software to different languages and regional differences. 
 {% endblocktrans %}
 </code></pre>
 
