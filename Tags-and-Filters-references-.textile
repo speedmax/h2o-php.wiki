@@ -1,8 +1,8 @@
 
-
 h1. Tags
 
 h2. if
+
 The if tag is very similar to the if statement in procedural programming. In h2o you can use the if tag to test either a
 variable, string or numbers. It is designed to do simple tests to branch out display content.  
 
@@ -14,10 +14,11 @@ variable, string or numbers. It is designed to do simple tests to branch out dis
 
 {% endif %} 
 }}} 
-/code></pre>
+</code></pre>
 
 *Example*
 A good usage of branching display content, use white space, comment
+
 <pre><code class="django">
 <div class="person female"> 
 
