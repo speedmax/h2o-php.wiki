@@ -165,6 +165,7 @@ Example
 
 *Recommendations*
 * Since you can name the [key] and [value] any thing you want, make it short, descriptive and sweet. ( person instead of current_person. )
+
 * The loop itself is very fast, so let's keep it like that and avoid nested loop when one loop can perform the task. 
 * please don't introduce any of the nested loop hell, maximum of two level. I didn't even bother to implement the "loop" variable more than two level anyway. 
 
@@ -414,7 +415,7 @@ When you want to comment out a portion of template. This is a alternative syntax
  </div>
 {% endcomment %}
 </code></pre>
------
+
 
 h2. now
 
