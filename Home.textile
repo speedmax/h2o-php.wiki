@@ -62,15 +62,14 @@ a tag contain statement to interact with h2o on higher level, such as
 </pre>
 
 There are more features by using in tag
- * conditions
- * iterations
- * include file
- * comments
- * etc..
+* conditions
+* iterations
+* include file
+* comments
+* etc..
 
-Example: a html snippy showing a simple if condition to branch out template.
-{{{
-#!text/html
+**Example: a html snippy showing a simple if condition to branch out template.**
+<pre>
  {% if page.editable %}
 
   <textarea name="page_content">
@@ -84,7 +83,7 @@ Example: a html snippy showing a simple if condition to branch out template.
   </div>
 
  {% endif %}
-}}}
+</pre>
  
 That is it for h2o syntax, details of each feature will be described in following sections.
 
