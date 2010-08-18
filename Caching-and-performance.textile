@@ -1,7 +1,9 @@
 <h2>Performance and Caching</h2>
 
 In most cases, h2o is a fast(may not be the fastest) templating system it caches your template as soon it is parse. 
-Performance of your template largely depends on the speed of your application and following.
+Performance of your template largely depends on 
+
+ * The speed of your application and following.
  * The size and complexity of your template.
  * Number of your sub-template (inclusion and inheritance).
  * Number of variable context lookup.
