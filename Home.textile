@@ -1,14 +1,14 @@
-= H20 Template engine =
+h1. H20 Template engine
 
-== Introduction == 
+h2. Introduction
 
 H2O is a template engine written in PHP, the template itself is a text file contains h2o syntax which can be used to generate any text based output (HTML, Javascript, CVS, XML etc..)
 
 H2O template and the engine has small footprint, it compiles into native PHP code and display.
 
-  * QuickStart
-  * [wiki:H2oReference Tags and filters References ] - the complete list .
-  * SweetReceipies
+* QuickStart
+* [wiki:H2oReference Tags and filters References ] - the complete list .
+* SweetReceipies
 ------------------------
 
 
