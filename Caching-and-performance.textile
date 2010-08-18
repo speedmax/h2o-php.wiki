@@ -1,9 +1,40 @@
 <h2>Performance and Caching</h2>
 
+<h2>Template Caching</h2>
 <p>Caching can increase performance since it skips step of inefficient template parsing, 
 H2o caches the template objects(internal data structure of a template) and bundled
-multiple caching backend includes File, APC and memcache.</p>
+multiple caching backend includes File, APC and memcache. </p>
 
+<p>Cached template IS still dynamic which means you can render cached template with different variable context or dataset</p>
+
+
+<h2>Fragments cache</h2>
+Fragments cache (also called partial output cache) is a bundled h2o extension which can cache a resource indensive 
+part of your template while the rest of the template remains dynamic
+
+You can load any h2o extension on the fly either in your PHP script or template.
+
+<pre><code>
+<?php
+    require 'h2o.php'; 
+
+    h2o::load('cache');  // load caching extension
+    $tpl = new H2o('index.html', array('cache' => 'apc')); // fragments cache use same cache driver for template cache.
+?>
+</code></pre>
+
+Cache a expensive operation and auto expire in 30 seconds
+<pre><code>
+{% load 'cache' %} 
+
+{% cache 30 %}
+    {{ site.get_active_users }}     
+{% endcache %}
+</code></pre>
+
+Note : as you can see, cache extension can be load in template or in your php script, view [[H2o extensions]] for details about h2o extensions.
+
+<h2>Cache backends</h2>
 <h3>File cache</h3>
 
 <p>By default h2o uses file cache to store template objects, change h2o option <code>cache_dir</code> to where you 
@@ -29,4 +60,4 @@ and the performance is generally 10-30% faster than file caching. </p>
 
 <h3>Memcache</h3>
 
-<p>currently not implemented</p>
+<p>coming soon</p>
