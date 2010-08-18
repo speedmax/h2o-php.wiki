@@ -3,11 +3,15 @@
 In most cases, h2o is a fast(may not be the fastest) templating system it caches your template as soon it is parsed. 
 Performance of your template largely depends on 
 
+ * Turn off autoescape filtering 
  * The size and complexity of your template.
  * Number of your sub-template (inclusion and inheritance).
  * Number of variable context lookup.
 
 bq. Speedy tips - fragment cache is your friend
+
+<h2>Autoescape</h2>
+All variable output will be escaped when autoescape is enabled, if you know what you are doing then you can disable it to get that extra bit of performance. (not recommended for beginners)
 
 <h2>Template Cache</h2>
 <p>Caching a template can increase performance since it skips step of inefficient template parsing, 
