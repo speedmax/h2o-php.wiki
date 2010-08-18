@@ -1,0 +1,325 @@
+<h2>Requirement</h2>
+
+<ul>
+<li>PHP 5.1 +</li>
+</ul>
+
+<h2>Getting started</h2>
+
+<h3>Getting h2o</h3>
+
+<p>Download</p>
+
+<p><a href="http://code.google.com/p/h2o-template/downloads"><img src="http://github.com/images/modules/download/zip.png"></a></p>
+
+<p>With Git</p>
+
+<p><code>git clone http://github.com/speedmax/h2o-php.gif</code></p>
+
+<p>With SVN </p>
+
+<p><code>svn checkout http://h2o-template.googlecode.com/svn/trunk/ h2o</code></p>
+
+<h3>Installation</h3>
+
+<ol>
+<li><p>Download and extract h2o in your project path or your php include path</p>
+
+<p>Sample file structure setup </p>
+
+<pre><code>myawesome_app/
+    index.php
+    templates/
+    index.html
+    h2o/
+</code></pre></li>
+<li><p>use <code>require 'h2o/h2o.php'</code> in your php statement to include h2o library</p></li>
+<li>Below is a quick start code example to get a kick start</li>
+<li>checkout example and specs if you are in the mood for exploration.</li>
+</ol>
+
+<p><em>templates/index.html</em></p>
+
+<pre><code>&lt;body&gt;
+    &lt;head&gt;&lt;title&gt;Hello world&lt;/title&gt;&lt;/head&gt;
+    &lt;body&gt;
+        Greetings {{ name }}
+    &lt;/body&gt;
+&lt;/body&gt;
+</code></pre>
+
+<p><em>index.php</em></p>
+
+<pre><code>&lt;?php
+    require 'h2o/h2o.php';
+    $h2o = new h2o('index.html');
+    echo $h2o-&gt;render(array('name'=&gt;'Peter Jackson'));
+?&gt;
+</code></pre>
+
+<h2>Syntax explanation</h2>
+
+<h2>variable</h2>
+
+<p><code>{{ variable }}</code></p>
+
+<p>Use dot (.) to access attribute of a variable</p>
+
+<h4>variable lookup order</h4>
+
+<ol>
+<li>key of associative array</li>
+<li>array-index</li>
+<li>object attribute</li>
+<li>object method call</li>
+</ol>
+
+<p><strong>Example</strong></p>
+
+<p><em>in your template</em></p>
+
+<pre><code>{{ person.name }}
+</code></pre>
+
+<p><em>in php</em></p>
+
+<pre><code>&lt;?php 
+    $h2o = new H2o('template.tpl');
+    $person =array(
+            'name' =&gt; 'Peter Jackson', 'age' =&gt; 25
+    );
+    $h2o-&gt;render(compact('person'));
+?&gt;
+</code></pre>
+
+<p>Let's say you have assigned a person variable in your php script, following 
+variable tag will print out <code>Peter Jackson</code></p>
+
+<h2>Filters</h2>
+
+<p>Filters are variable modifiers to manipulate or format the value of a variable. 
+A filter usually look like this <code>{{ person.name|capitalize }}</code>, a pipe ( | ) 
+character after a variable will apply a filter.</p>
+
+<p><strong>Filter chaining</strong></p>
+
+<p><img src="http://wiki.shopify.com/upload/8/8c/Filterchain.jpg" alt="filter chaining" /> <br />
+Let me burrow the image from liquid template</p>
+
+<p>You can chain multiple filters together and use a pipe ( | ) character to separate 
+them. <code>{{ document.body|escape|nl2br }}</code></p>
+
+<p><strong>Filter arguments</strong> <br />
+Filters can accept arguments for example <code>{{ document.description|truncate 20 }}</code> 
+will display first 20 character of
+document description. Moreover, there are cases you want to pass multiple arguments 
+and you can use comma( , ) to separate them
+<code>{{ person.bio|truncate 20, "..." }}</code></p>
+
+<p><strong>Filter named arguments</strong> <br />
+h2o uses colon ( : ) to for named arguments to build optional arguments array. </p>
+
+<p><code>{{ '/images/logo.png' | image_tag width:450, height:250, alt:"company logo" }}</code></p>
+
+<p>and this translate to php will be this and that is pretty much what happen internally</p>
+
+<pre><code>&lt;?php
+    echo image_tag("/image/logo.png", array(
+        'width' =&gt; 450, 
+        'height' =&gt; 250, 
+        'alt'=&gt;'company logo'
+    ));
+?&gt;
+</code></pre>
+
+<p>Note: Difference with Django, Smarty 
+H2o do not use colon ( : ) character to separate arguments for readability reasons, 
+h2o uses comma ( , ) which is more logical.</p>
+
+<h2>Tag</h2>
+
+<p><code>{% tag %}</code></p>
+
+<p>Tags are usually very powerful, they controls the logical flow or structure, 
+iteration. there are inline tags <code>{% inline_tag %}</code> or tags that requires a 
+close tag. for example: <code>{% if condition %} ... {% endif %}</code> </p>
+
+<h3>if tag</h3>
+
+<p>if tag evaluate a variable or a simple expression. when results true the if tag 
+body will be render or else part will be rendered.</p>
+
+<pre><code>{% if person.is_adult %}
+    You are old enough.
+{% else %}
+    sorry, you are too young for that.
+{% endif %}
+</code></pre>
+
+<h3>for tag</h3>
+
+<p>For tag will iterate over a array of items. </p>
+
+<pre><code>{% for task in tasks %}
+    {{ task }}
+{% endfor %}
+</code></pre>
+
+<p>Above will print all the tasks.</p>
+
+<h2>Template inheritance</h2>
+
+<p>H2o supports template inheritance, it is very powerful and the concept is easy 
+to understand. </p>
+
+<p>Template inheritance is implemented using block, extends tag, for programmers 
+who is familiar with object oriented principles this is easy. </p>
+
+<p>Quote from Django doc</p>
+
+<blockquote>
+  <p>... a base skeleton template that contains all the common elements of your 
+  site and defines blocks that child templates can override.</p>
+</blockquote>
+
+<p><em>Example:</em></p>
+
+<p><em>base.html</em> - to define the base structure of the page.</p>
+
+<pre><code>&lt;html&gt;
+ &lt;head&gt;&lt;title&gt;{%block title %}This is a page title {% endblock %}&lt;/title&gt;&lt;/head&gt;
+ &lt;body&gt;
+ &lt;div id="content"&gt;
+   {% block content%}
+       &lt;h1&gt; Page title &lt;/h1&gt;
+       &lt;p&gt; H2O template inheritance is a powerful tool &lt;/p&gt; 
+   {% endblock %}
+ &lt;/div&gt;
+
+ &lt;div id="sidebar"&gt;
+   {% block sidebar %}{% endblock %}
+ &lt;/div&gt;
+ &lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+
+<p>As you can see, the base template is a typical web page using a two column layout, 
+we defined two blocks (content, sidebar) and HTML code common across all your page.</p>
+
+<p><em>page.html</em> - to define a template specific of a page.</p>
+
+<pre><code>{% extends 'base.html' %}
+
+{% block content %}
+    &lt;h1&gt; extended page &lt;/h1&gt;
+    &lt;p&gt; Body of extended page&lt;/p&gt;
+{% endblock %}
+
+{% block sidebar %}
+    Sidebar contains use links.
+{% endblock %}
+</code></pre>
+
+<p>The page.html extends base.html, now you will be able to override any block 
+previously defined. </p>
+
+<p>There is a very good article about template inheritance in Django, in area of 
+template inheritance h2o work exactly the same way.</p>
+
+<p><a href="http://www2.jeffcroft.com/blog/2006/feb/25/django-templates-the-power-of-inheritance/">Power of inheritance</a> is a very good blog post explaining inheritance </p>
+
+<p><em>Tips</em></p>
+
+<ul>
+<li>if you found you have a lot of common element inside the template, it may be a 
+good idea to put that portion of template in side a block in a base template.</li>
+<li>block gives you a hook, especially useful they are useful for javascript, css
+too</li>
+<li>When defining a block use a short and distinctive name</li>
+</ul>
+
+<h3>Configuration</h3>
+
+<p>There are a range of option to set up the template system the way you want it.</p>
+
+<pre><code>&lt;?php
+    $h2o = new H2o('template.tpl', array(
+        [option_name] =&gt; [option_value]
+    ));
+?&gt;
+</code></pre>
+
+<h4>loader</h4>
+
+<p>name of loader or a instance of H2o_Loader</p>
+
+<p><strong>Use file loader [default]</strong></p>
+
+<p><code>$template = new H2o('index.html', array('loader'=&gt;'file');</code></p>
+
+<p><strong>Advance setup</strong>
+    <?php
+    $loader = new H2o_File_Loader($custom_searchpath);
+    $template = new H2o('index.html', array('loader'=> $loader );
+    ?></p>
+
+<p><strong>Use dictionary loader</strong></p>
+
+<p>You may want to load template from other resource than file then this will be your
+friend. h2o use <code>dict_loader()</code> for testing.</p>
+
+<pre><code>&lt;?php
+    $loader = dict_loader(array(
+        "index.html" =&gt; 'Hello {{ person }}'
+    ));
+    $template = new H2o('index.html', array('loader' =&gt; $loader'));
+?&gt;
+</code></pre>
+
+<h4>searchpath</h4>
+
+<p>default: this will be the base path of your template</p>
+
+<p>h2o use this path to load additional templates and extensions. </p>
+
+<p>You can either explicity set the search path</p>
+
+<p><code>$template = new H2o('index.html', array('searchpath' =&gt; '/sites/common_templates'));</code></p>
+
+<p>or It will try to find the searchpath for you</p>
+
+<p><code>$template = new H2o('/sites/common_templates/index.html');</code></p>
+
+<h4>cache</h4>
+
+<p>define type of caching engine h2o needs to use, set to false to disable 
+caching, you can read more about performance and caching in following sections</p>
+
+<p>use file cache [default]</p>
+
+<p><code>$template = new H2o('index.html', array('cache'=&gt;'file'));</code></p>
+
+<p>use apc cache</p>
+
+<p><code>$template = new H2o('index.html', array('cache'=&gt;'apc'));</code></p>
+
+<p>memcache module not implemented yet</p>
+
+<p>disable caching</p>
+
+<p><code>$template = new H2o('index.html', array('cache'=&gt;false));</code></p>
+
+<h4>cache_dir</h4>
+
+<p>When file cache is used, you can define where you want templates to be cached. </p>
+
+<p>it will put cached template in same location as that template</p>
+
+<p><code>$template = new H2o('index.html', array('cache_dir'=&gt;'/tmp/cached_templates'));</code></p>
+
+<h4>cache_ttl</h4>
+
+<p>how long template cache will be lived (defaults: 1 hour), template fregment cache that is bundled
+in cache extension will use this as default ttl value.</p>
+
+<p><code>$template = new H2o('index.html', array('cache_ttl' =&gt; 3600));</code></p>
