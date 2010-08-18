@@ -270,9 +270,10 @@ This is a example that you can take advantage of blocks to extend your template 
 
 
 *Tips*
-1. if you found you have a lot of common element inside the template, it may be a good idea to put that portion of template in side a block in a base template. 
-2. block gives you a hook, especially useful when you are doing template inheritance. 
-3. When defining a block use a short and distinctive name
+
+# if you found you have a lot of common element inside the template, it may be a good idea # put that portion of template in side a block in a base template. 
+# block gives you a hook, especially useful when you are doing template inheritance. 
+# When defining a block use a short and distinctive name
 
 -----
 
