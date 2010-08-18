@@ -51,15 +51,6 @@ This is favorite example of implementing a rss feed loader tag less than 20 line
 <?php
 require 'h2o/h2o.php'
 
-$tpl = <<<TPL
-    {% load_feed_items http://feeds.digg.com/digg/popular.rss %}
-    {% for item in feed_items %}
-        {{ item.title | links_to item.url }}
-     {% endfor %}
-TPL;
-
-echo h2o($tpl)->render();
-
 h2o::addTag('load_feed_items');
 class Load_feed_items_Tag extends H2o_Node {
     var $url, $cacheKey;
@@ -81,6 +72,17 @@ class Load_feed_items_Tag extends H2o_Node {
         $context->set('feed_items', $feed);
     }
 }
+
+# Template part
+$tpl = <<<TPL
+    {% load_feed_items http://feeds.digg.com/digg/popular.rss %}
+    {% for item in feed_items %}
+        {{ item.title | links_to item.url }}
+     {% endfor %}
+TPL;
+
+echo h2o($tpl)->render();
+
 </code></pre>
 
 
