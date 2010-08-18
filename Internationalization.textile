@@ -26,11 +26,11 @@ h2. Organize your translation
         templates/
             layouts/
             index.html
-            <b>locale/
+            locale/
                 fr/
                     LC_MESSAGES/
                         messages.po
-                de/</b>
+                de/
 </pre>
 
 
