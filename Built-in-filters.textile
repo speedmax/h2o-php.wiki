@@ -288,7 +288,10 @@ Converts URLs in plain text into clickable links.
 // outputs "<a href='http://www.google.com/webmaster/guidline.html'>http://www.google.com/webmaste...</a>"
 </code></pre>
 
-
+h3. links_to 
+<pre><code>
+{{ "homepage"|links_to 'http://google.com' }}
+</code></pre>
 
   <script type="text/javascript" src="http://softwaremaniacs.org/media/soft/highlight/highlight.js"></script>
   <script type="text/javascript">
