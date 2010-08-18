@@ -85,7 +85,9 @@ Translatable string using filters.
 {{ 'logo.gif' | image_tag height:350, width:240, alt: _("Company logo") }}
 </code></pre>
 
-h2. Organize your translation
+h2. Manage template translation
+
+h2o-i18n extension require a <code>locale/</code> folder in your searchpath, create a directory using language code, translatable collection library will automatic create the correct folder structure for you.
 
 <pre>
      myawesome_app/
@@ -102,7 +104,7 @@ h2. Organize your translation
 
 h2. Pluralization
 
-
+coming soon
 
 h2. Configuration
 
@@ -142,6 +144,3 @@ compile po file into translation binary (extension .mo) file
    echo $template->render();
 ?>
 </code></pre>
-
-
-h2. 
