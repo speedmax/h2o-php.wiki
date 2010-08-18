@@ -1,6 +1,4 @@
-  <link rel="stylesheet" title="Sunburst" href="http://idealian.net/stylesheets/sunburst.css">
-
-
+<link rel="stylesheet" title="Sunburst" href="http://idealian.net/stylesheets/sunburst.css">
 
 h1. H20 Template engine
 
@@ -19,6 +17,7 @@ h2. Template
 H2O template is a text file contains text and h2o syntax, to generate a HTML you can mix HTML with H2O syntax. In addition, H2O is capable of generating close to all kind of text contents such as html, xml, css, javascript, cvs etc...
 
 **Example: h2o template to output a HTML page**
+
 <pre>
 <code class="django">
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
@@ -50,7 +49,6 @@ h3. Syntax
 
 There is two different way to interact with h2o using either a variable or tag.
 
- 
 **Variable'**
 
 use a variable to output a variable.
@@ -88,7 +86,7 @@ There are more features by using in tag
 
  {% endif %}
 </pre>
- 
+
 That is it for h2o syntax, details of each feature will be described in following sections.
 
 
@@ -108,6 +106,7 @@ Technically, when the template system encounters a dot, it tries the following l
 
 Considering we have $person variable in application, and it looks like this.
 <pre>
+<code class="php">
 <?php
  $person = array(
    'name' => 'Peter Wong' ,
@@ -115,20 +114,25 @@ Considering we have $person variable in application, and it looks like this.
    'hobbies' => array('swimming', 'playing pool', 'watch tv'),
  );
 ?>
+</code>
 </pre>
 
 Normally in PHP you would do this. 
 <pre>
+<code class="php">
  <p> Name : <?php echo $person['name'] ?> </p>
  <p> Age : <?php echo $person['age'] ?> </p>
  <p> Hobbies : <?php echo implode(', ', $person['hobbies'] ?> </p>
+</code>
 </pre>
 
 *In H2O template*
 <pre>
+<code class="django">
  <p> Name : {{ person.name }} </p>
  <p> Age : {{ person.age }} </p>
  <p> Hobbies : {{ person.hobbies | join }}</p>
+</code>
 </pre>
 
 Simple, Readable and logical
@@ -151,6 +155,7 @@ bq. ... a base skeleton template that contains all the common elements of your s
 
 base.html - to define the base structure of the page.
 <pre>
+<code class="django">
 <html>
  <head><title> {%block title %} This is a page title {% endblock %} </title></head>
  <body>
@@ -167,12 +172,14 @@ base.html - to define the base structure of the page.
  </div>
  </body>
 </html>
+</code>
 </pre>
 As you can see, the base template is a typical web page using a two column layout, we defined two blocks (content, sidebar) and HTML code common across all your page.
 
 
 page.html - to define a template specific of a page.
 <pre>
+<code class="django">
 {% extends 'base.html' %}
 
 {% block content %}
@@ -183,7 +190,7 @@ page.html - to define a template specific of a page.
 {% block sidebar %}
     Sidebar contains use links.
 {% endblock %}
-
+</code>
 </pre>
 
 The page.html extends base.html, now you will be able to override any block previously defined. 
@@ -206,33 +213,35 @@ There is a very good article about template inheritance in django, in area of te
 h2. Filters
 
 Filters to format or modified variable output. 
-{{{
-#!text/html
+<pre>
+<code class="django">
   {{ page_title | capitalize }}
-}}}
+</code>
+</pre>
 
-Filters look like this: {{ name|lower }}. This displays the value of the {{ name }} variable after being filtered through the lower filter, which converts text to lower case. Use a pipe (|) to apply a filter.
+!http://wiki.shopify.com/upload/8/8c/Filterchain.jpg!
 
-Filters can be â€œchained.â€ The output of one filter is applied to the next. {{ text|escape|linebreaks }} is a common idiom for escaping text contents, then converting line breaks to <p> tags.
+Filters look like this: <code>{{ name | lower }}</code>. This displays the value of the @{{ name }}@ variable after being filtered through the lower filter, which converts text to lower case. Use a pipe (|) to apply a filter.
 
-Some filters take arguments. A filter argument looks like this: {{ bio|truncatewords 30 }}. This will display the first 30 words of the bio variable.
+Filters can be chained.The output of one filter is applied to the next. @{{ text | escape | linebreaks }}@ is a common idiom for escaping text contents, then converting line breaks to <p> tags.
 
-Filter arguments that contain spaces must be quoted; for example, to join a list with commas and spaced youâ€™d use {{ list|join ", " }}.
+Some filters take arguments. A filter argument looks like this: @{{ bio | truncatewords 30 }}.@ This will display the first 30 words of the bio variable.
+
+Filter arguments that contain spaces must be quoted; for example, to join a list with commas and spaced you'd use @{{ list | join ", " }}@.
 
 [wiki:H2oReference#Filter] below describes all h2o filters in detail.
 
-== Tags ==
-
-
+h2. Tags
 
 [wiki:H2oReference#Tags]
 
 ------------------------
 == Example ==
  === HTML === 
-''' Example h2o template to output a HTML page'''
-{{{
-#!text/html
+
+*Example h2o template to output a HTML page*
+<pre>
+<code class="django">
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
     "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
@@ -253,13 +262,14 @@ Filter arguments that contain spaces must be quoted; for example, to join a list
     </div>
 </body>
 </html>
-}}}
+</code>
+</pre>
 
 
-=== XML/RSS ===
-''' Example h2o template to output a RSS feed of all your articles'''
-{{{
-#!text/html
+h3. XML/RSS
+*Example h2o template to output a RSS feed of all your articles*
+<pre>
+<code class="django">
  <rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>{{ rss.title }}</title>
@@ -282,30 +292,31 @@ Filter arguments that contain spaces must be quoted; for example, to join a list
     {% endfor %}
   </channel>
 </rss>
-}}}
+</code>
+</pre>
 
 ------------------------
-== Advance Topics ==
+h2. Advance Topics
 
-=== Compilation ===
+h3. Compilation
 
 
+h3. Extending H2O
 
-=== Extending H2O ===
 H2O template engine has the ability to extends its feature on run time ON THE FLY, this gives you a great and flexible approach tailoring to fit your very needs without the scary experience of hacking the library itself.
 
 
 Of course, including h2o extensions in your source code is probably not a good way to organize your code. it is just a matter of putting all h2o extension into a include file. It keeps everything nice and clean
 
 
-==== Filters ====
+h4. Filters
+
 to create your own set of Filter is easy and fun, it is the easiest way let you to add power inside h2o template with your personal touch.
 
 Let's say, you are doing a video game website then you may want to have a filter format a rating id such as ( PG, G, M, R ) to a full rating message
 
 PHP
-{{{
-#!text/x-php
+<pre><code class="php">
 <?php 
  // Extends additional filters
 
@@ -322,11 +333,10 @@ PHP
    return 'unrated game';
  }
 ?>
-}}}
+</code></pre>
 
 h2o template
-{{{
-#!text/html
+<pre><code class="django">
 ... 
   {% for index, game in games %}
       <h1>{{ game.title }}</h1>
@@ -334,14 +344,13 @@ h2o template
       <p> {{ game.description }}
   {% endfor %}
 ...
-}}}
+</code></pre>
 
 I will stop right there, this is how you can write your own reusable filters in h2o.
 
- ==== Tags ====
+h4. Tags
 
-{{{
-#!text/x-php
+<pre><code class="php">
 <?php 
  // Extends additional tags
 
@@ -352,17 +361,16 @@ I will stop right there, this is how you can write your own reusable filters in 
          $args = $this->parseArguments($argstring, $position);
 
    }
-   
+
    function compile(&$context, &$stream){
          $stream->write('<p>I am happier</p>');
    }
  }
 ?>
-}}}
+</code></pre>
 
-'''HTML'''
-{{{
-#!text/html
+*HTML*
+<pre><code class="django">
 
 <html>
    <head> </head>
@@ -374,8 +382,9 @@ I will stop right there, this is how you can write your own reusable filters in 
    </body>
 </html>
 }}}
-=== Integration ===
+</code></pre>
 
+h4. Integration
 
 
 ------------------------
