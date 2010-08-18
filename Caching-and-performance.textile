@@ -11,7 +11,7 @@ Performance of your template largely depends on
 bq. Speedy tips - fragment cache is your friend
 
 <h2>Autoescape</h2>
-All variable output will be escaped when autoescape is enabled, if you know what you are doing then you can disable it to get that extra bit of performance. (not recommended for beginners)
+From version 0.4 all variable output will be escaped when autoescape is enabled, if you know what you are doing then you can disable it to get that extra bit of performance. (not recommended for beginners)
 
 <h2>Template Cache</h2>
 <p>Caching a template can increase performance since it skips step of inefficient template parsing, 
