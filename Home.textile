@@ -271,6 +271,7 @@ h3. HTML
 
 
 h3. XML/RSS
+
 *Example h2o template to output a RSS feed of all your articles*
 <pre>
 <code class="django">
