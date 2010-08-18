@@ -38,7 +38,15 @@ h2. Pluralization
 
 <pre><code>
 <?php
-   
+   require 'h2o/h2o.php';
+
+   $lang = 'de'; // isset($_GET['lang']) ? $_GET['lang'] : 'de'
+
+  $template = new H2o('templates/index.html', array(
+    'i18n' => array('locale' => $lang)
+  )); 
+
+  echo $template->render();
 ?>
 </code></pre>
 h2. Configuration
