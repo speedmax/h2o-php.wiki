@@ -41,8 +41,8 @@ h1. Tags
 
 Tags are powerful stuff, creating a new tag allows you to 
 
- * interact with context, parser
- * implement new language construct
+ * interact with h2o context and parser objects
+ * implement new language construct, template macros
  * consuming external resources
 
 This is favorite example of implementing a rss feed loader tag
@@ -55,7 +55,7 @@ $tpl = <<<TPL
     {% load_feed_items http://feeds.digg.com/digg/popular.rss %}
     {% for item in feed_items %}
         {{ item.title | links_to item.url }}
-     {% 
+     {% endfor %}
 TPL;
 
 echo h2o($tpl)->render();
