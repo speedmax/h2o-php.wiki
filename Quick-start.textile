@@ -70,13 +70,22 @@
 <p>Use dot (.) to access attribute of a variable</p>
 
 <h4>variable lookup order</h4>
-
+When h2o context object encounter a dot (.) this will be the lookup order. 
 <ol>
 <li>key of associative array</li>
 <li>array-index</li>
+<li>array virtual attributes<li>
 <li>object attribute</li>
 <li>object method call</li>
 </ol>
+
+virtual attributes are some syntactic sugar for array
+<pre><code>
+{{ items.length }}     // returns number of items
+{{ items.size }}        // returns number of items
+{{ items.first }}         // access the first item in array
+{{ items.last }}         // access last item in array
+</code></pre>
 
 <p><strong>Example</strong></p>
 
