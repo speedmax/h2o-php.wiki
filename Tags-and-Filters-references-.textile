@@ -213,67 +213,70 @@ H2O template - feed.html
 </code></pre>
 
 may be you can already tell what this 8 liner can do,  very nice way to end this, so i will stop right there. 
------------------------------------------------------------------
 
+-------------------------------------------------------------------------
 
-== block ==
+h2. block
+
 Block tag provides you the ability to group your template code such as html into smaller and manageable chunk. 
 
-{{{
-#!text/html
+<pre><code class="django">
+
 {% block [unqiue_name]%} 
 ...
 {% endblock %}
-}}}
+</code></pre>
 
 optional syntax, give you the ability to identify a end block, it could help you to read through a clustered template.
-{{{
-#!text/html
+<pre><code class="django">
+
 {% block [unqiue_name] }}}
 ...
 {% endblock [unqiue_name] %}
-}}}
+</code></pre>
 
 consequently, your child template will inherit all the content of base template, also can override those portion of template. 
 
 '''block variable'''
 A magic variable "block" will be automatically available inside scope of block.
-{{{
-#!text/html
+<pre><code class="django">
+
   block.depth          //  depth of current block
   block.name           //  name of block
   block.super          //  content of parent block
-}}}
+</code></pre>
 
 Base template
-{{{ 
-#!text/html
+<pre><code class="django">
+
 {% block javascripts %}
    <script src="script1.js"></script>
    <script src="script2.js"></script>
 {% endblock %}
-}}}
+</code></pre>
+
 Child template
-{{{
-#!text/html
+
+<pre><code class="django">
 {% extends 'base.html' %}
 
 {% block javascripts %}
     {{ block.super }}
     <script src="script3.js"></script>
 {% endblock %}
-}}}
+</code></pre>
+
 This is a example that you can take advantage of blocks to extend your template on the fly.(include new javascript) 
 
 
-'''Tips'''
- 1. if you found you have a lot of common element inside the template, it may be a good idea to put that portion of template in side a block in a base template. 
- 1. block gives you a hook, especially useful when you are doing template inheritance. 
- 1. When defining a block use a short and distinctive name
+*Tips*
+1. if you found you have a lot of common element inside the template, it may be a good idea to put that portion of template in side a block in a base template. 
+2. block gives you a hook, especially useful when you are doing template inheritance. 
+3. When defining a block use a short and distinctive name
 
 -----
 
-== extends ==
+h2. extends
 
 {{{ 
 #!text/html
