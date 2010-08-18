@@ -70,156 +70,148 @@ not
    * Are you abusing display logic to do your business logic;
    * Split them into a separate and reusable template file, "one template file role them all is very very very wrong"
 
----------------------------------------------------------------------------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------
 
 
 h2. for
 
 This is the only loop construct in h2o template.
-bq. loop is a sequence of commands that is executed repeatedly 
-Wikipedia
+bq. loop is a sequence of commands that is executed repeatedly - Wikipedia
 
-The for tag is a very powerful construct to iterate or loop through the content of a object, regardless if it is an array, a dictionary(associative array), or an object.
+The for tag is a very powerful construct to iterate or loop through the content of a object, regardless if it is an array, a dictionary(hash, keyword indexed array), or an object.
 
-Syntax
-{{{ 
-#!text/html
+*Syntax*
+<pre><code class="django">
 {% for [key], [item] in [list] %}
 
 {% endfor %}
-}}}
+</code></pre>
 
 You can name key and item anything you like.
 
-'''Example'''
+*Example*
 Let's say we have a $person data array in our application
-{{{
-#!text/html
-{*
-      $persons => array(
-          1 => arary( 'name' => 'Peter White', 'age' => 16 ),
-          2 => arary( 'name' => 'Dr ABC', 'age' => 56 ),
-      );
-*}
 
+<pre><code class="php">
+$persons => array(
+  1 => arary( 'name' => 'Peter White', 'age' => 16 ),
+  2 => arary( 'name' => 'Dr ABC', 'age' => 56 ),
+);
+</code></pre>
+
+<pre><code class="django">
 {% for index, person in persons %}
   {{ index}}.   {{ person.name }} - {{ person.age }} years old
 {% endfor %}
-
-}}}
+</code></pre>
 
 outputs
-{{{
+<pre>
        1. Peter White - 16 years old
        2. Dr ABC - 56 years old
-}}}
+</pre>
 
 
 Lets have another try...
-{{{
-#!text/html
-{* $keywords = array('SEO friendly', 'markets', 'widget king' *}
 
+<pre>
+	$keywords = array('SEO friendly', 'markets', 'widget king'
+</pre>
+
+<pre><code class="django">
 <meta name="keywords", value="
   {% for keyword in keywords %}
      {{ keyword }} {%if !loop.last %}, {% endif %}
   {% endfor %}
 " />
-}}}
+</code></pre>
 
 The "loop" variable will be discussed later.
 
 Outputs
-{{{
-#!text/html
+<pre><code class="html">
  <meta name="keywords", value="SEO friendly, markets, widget king" />
-}}}
+</code></pre>
 
 
-'''Magic loop variable'''
+*Magic loop variable*
 
 The magic "loop" variable is available inside the scope of any for loop. 
 
-Booleans
-{{{
-   loop.first             - is first iteration
-   loop.last              - is last iteration
-   loop.odd               - the odd iterations (1, 3, 5, 7.. )
-   loop.even              - the even iterations (0, 2, 4, 6...)
-}}}
+*Booleans*
 
-Counters
-{{{
-   loop.counter           - 1 based iteration count
-   loop.counter0          - 0 based
-   loop.revcounter        - reversed 1 based iteration count ( 10, 9, 8 )
-   loop.revcounter0       - reversed 0 based iteration count ( 9, 8, ... 0, boom)
-}}}
+* loop.first             - is first iteration
+* loop.last              - is last iteration
+* loop.odd               - the odd iterations (1, 3, 5, 7.. )
+* loop.even              - the even iterations (0, 2, 4, 6...)
 
-More
-{{{
-   loop.length            - number of item in the list
-   loop.parent            - point to the parent loop variable,  you can check "if loop.parent.first "
-}}}
+
+*Counters*
+
+* loop.counter           - 1 based iteration count
+* loop.counter0          - 0 based
+* loop.revcounter        - reversed 1 based iteration count ( 10, 9, 8 )
+* loop.revcounter0       - reversed 0 based iteration count ( 9, 8, ... 0, boom)
+
+
+*More*
+
+* loop.length            - number of item in the list
+* loop.parent            - point to the parent loop variable,  you can check "if loop.parent.first "
+
 
 This is a blessing if you decide to have a pretty data grid displayed with 
 the alternative rows, row/column headers, or footer highlighted.
 The magic 'loop' variable is similar to the [wiki:H2oReference#cycle cycle tag].
 
 
-'''Reversed keyword'''
+*Reversed keyword*
 
 If you decide to iterate in reverse order, this will be it 
 
 Example
-{{{
-#!text/html
+<pre><code class="django">
  {% for keyword in keywords reversed %}
-    do stuff
+    // Print out keywords in reversed order
  {% endfor %}
-}}}
+</code></pre>
 
 
-'''Recommendations'''
- * Since you can name the [key] and [value] any thing you want, make it short, descriptive and sweet. ( person instead of current_person. )
- * The loop itself is very fast, so let's keep it like that and avoid nested loop when one loop can perform the task. 
- * please don't introduce any of the nested loop hell, maximum of two level. I didn't even bother to implement the "loop" variable more than two level anyway. 
+*Recommendations*
+* Since you can name the [key] and [value] any thing you want, make it short, descriptive and sweet. ( person instead of current_person. )
+* The loop itself is very fast, so let's keep it like that and avoid nested loop when one loop can perform the task. 
+* please don't introduce any of the nested loop hell, maximum of two level. I didn't even bother to implement the "loop" variable more than two level anyway. 
 
 
-'''Limitations'''
+*Limitations*
 
- * This is the only way to loop through a list of data, h2o does not support any of the traditional foreach|for|while|do while|while do in computer programming, again for good reasons.
- * Loop variable only works for two level of nested loop, I won't implement them. We are making web pages not 3D games.
+* This is the only way to loop through a list of data, h2o does not support any of the traditional foreach|for|while|do while|while do in computer programming, again for good reasons.
+* Loop variable only works for two level of nested loop, I won't implement them. We are making web pages not 3D games.
 
-'''Summery'''
+*Summery*
 It's a very powerful and easy feature, Just imagine 
-
   1. you load a SimpleXML with any xml/rss/atom document, and for tag prints em all.
   2. you load a query a database with either object or aray data, and for tag prints em all.
 
-{{{
-#!text/x-php
+<pre><code class="php">
 <?php 
  $h2o = new h2o('feed.html');
-
  $feed = simplexml_load_file('http://www.digg.com/rss/index.xml');
-
  $h2o->evaluate(compact('feed')); 
 ?>
-}}}
+</code></pre>
 
 H2O template - feed.html
-{{{
-#!text/html
+<pre><code class="django">
 <h1>Feeder : {{ feed.channel.title | capitalized }} </h1>
  {% for entry in feed.channel.item %}
         <h3>{{ entry.title | capitalize}}</h3>
         <p>{{ entry.description }}</p>
  {% endfor %}
-}}}
+</code></pre>
 
 may be you can already tell what this 8 liner can do,  very nice way to end this, so i will stop right there. 
------
+-----------------------------------------------------------------
 
 
 == block ==
