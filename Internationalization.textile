@@ -19,7 +19,10 @@ h3. blocktrans tag
 
 h3. Variable output tag with _() function 
 
-This is a alternative syntax to place translatable messages in your template, message text becomes a variable. So filters can be applied.
+This is a alternative syntax to place translatable messages in your template, so translation messages can be used as an variable. So 
+
+* filters can be applied
+* used as part of argument
 
 Hello world
 <pre><code>
@@ -29,6 +32,9 @@ Hello world
 Translatable string using filters.
 <pre><code>
 {{ _("Google") | links_to "http://google.com" }}
+
+More fancy example
+{{ 'logo.gif' | image_tag height:350, width:240, alt: _("Company logo") }}
 </code></pre>
 
 h2. Organize your translation
