@@ -103,17 +103,27 @@ h2o-i18n extension require a <code>locale/</code> folder in your searchpath, cre
 
 
 h2. Pluralization
+blocktrans tag supports translation on singular or pluralized form.
 
 <pre><code>
-
-{% blocktrans users %}
- There is {{ users.length }} user
+{% blocktrans count=user.tasks.length %}
+ {{ user.name }} has {{ count  }} task
 {% plural %}
- There are {{ users.length }} users
+ {{ user.name }} has {{ count  }} tasks
 {% endblocktrans %}
-
-
 </code></pre>
+
+
+<blockquote>
+  Note: variable in the body of blocktrans doesn't support filtering, but you can create alias of filtered value. 
+<pre><code>
+{% blocktrans count=user.tasks.length, name = user.name|capitalize %}
+ {{ user.name }} has {{ count  }} task
+{% plural %}
+ {{ user.name }} has {{ count  }} tasks
+{% endblocktrans %}
+</code></pre>
+</blockquote>
 
 
 h2. Configuration
