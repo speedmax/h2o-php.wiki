@@ -149,6 +149,7 @@ numberformat [decimals], [decimal_point_string], [thausands_seperator]
 
 alias to PHP number_format() function.
  ( float $number [, int $decimals [, string $dec_point, string $thousands_sep]] )
+
 <pre><code class="django">
 {{ 125 | numberformat 3 }}
 // ouputs "125.000"
@@ -158,9 +159,10 @@ h3. moneyformat
 
 depreciated : use currency instead
 
-h3. currency  
+h3. currency
+
 syntax:
-  currency [currency = "USD"] [decimal] [parenthesis_for_negative]
+  currency(currency = "USD", decimal = '.', parenthesis_for_negative = true)
 
 format a numeric value to currency
 
@@ -186,7 +188,6 @@ h3. relative_time
  syntax: relative_time
 
  if timstamp is today,  this will format timestamp to relative time in words. eg: 10 minutes ago, 5 hours ago
-
  otherwise this will return to [#date]
 
 h3. relative_datetime
