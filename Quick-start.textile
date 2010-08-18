@@ -1,3 +1,5 @@
+<link rel="stylesheet" title="Sunburst" href="http://idealian.net/stylesheets/sunburst.css">
+
 <h2>Requirement</h2>
 
 <ul>
@@ -40,21 +42,23 @@
 
 <p><em>templates/index.html</em></p>
 
-<pre><code>&lt;body&gt;
-    &lt;head&gt;&lt;title&gt;Hello world&lt;/title&gt;&lt;/head&gt;
-    &lt;body&gt;
-        Greetings {{ name }}
-    &lt;/body&gt;
-&lt;/body&gt;
+<pre><code class="django">
+    <body>
+        <head><title>Hello world</title></head>
+        <body>
+            Greetings {{ name }}
+        </body>
+    </body>
 </code></pre>
 
 <p><em>index.php</em></p>
 
-<pre><code>&lt;?php
-    require 'h2o/h2o.php';
-    $h2o = new h2o('index.html');
-    echo $h2o-&gt;render(array('name'=&gt;'Peter Jackson'));
-?&gt;
+<pre><code>
+    <?php
+        require 'h2o/h2o.php';
+        $h2o = new h2o('index.html');
+        echo $h2o->render(array('name'=>'Peter Jackson'));
+    ?>
 </code></pre>
 
 <h2>Syntax explanation</h2>
@@ -78,18 +82,18 @@
 
 <p><em>in your template</em></p>
 
-<pre><code>{{ person.name }}
-</code></pre>
+<pre><code class="django">{{ person.name }}</code></pre>
 
 <p><em>in php</em></p>
 
-<pre><code>&lt;?php 
-    $h2o = new H2o('template.tpl');
-    $person =array(
-            'name' =&gt; 'Peter Jackson', 'age' =&gt; 25
-    );
-    $h2o-&gt;render(compact('person'));
-?&gt;
+<pre><code class="django">
+    <?php 
+        $h2o = new H2o('template.tpl');
+        $person =array(
+                'name' => 'Peter Jackson', 'age' => 25
+        );
+        $h2o->render(compact('person'));
+    ?>
 </code></pre>
 
 <p>Let's say you have assigned a person variable in your php script, following 
@@ -123,13 +127,14 @@ h2o uses colon ( : ) to for named arguments to build optional arguments array. <
 
 <p>and this translate to php will be this and that is pretty much what happen internally</p>
 
-<pre><code>&lt;?php
-    echo image_tag("/image/logo.png", array(
-        'width' =&gt; 450, 
-        'height' =&gt; 250, 
-        'alt'=&gt;'company logo'
-    ));
-?&gt;
+<pre><code class="php">
+    <?php
+        echo image_tag("/image/logo.png", array(
+            'width' => 450, 
+            'height' => 250, 
+            'alt'=>'company logo'
+        ));
+    ?>
 </code></pre>
 
 <p>Note: Difference with Django, Smarty 
@@ -149,7 +154,8 @@ close tag. for example: <code>{% if condition %} ... {% endif %}</code> </p>
 <p>if tag evaluate a variable or a simple expression. when results true the if tag 
 body will be render or else part will be rendered.</p>
 
-<pre><code>{% if person.is_adult %}
+<pre><code>
+{% if person.is_adult %}
     You are old enough.
 {% else %}
     sorry, you are too young for that.
@@ -186,21 +192,22 @@ who is familiar with object oriented principles this is easy. </p>
 
 <p><em>base.html</em> - to define the base structure of the page.</p>
 
-<pre><code>&lt;html&gt;
- &lt;head&gt;&lt;title&gt;{%block title %}This is a page title {% endblock %}&lt;/title&gt;&lt;/head&gt;
- &lt;body&gt;
- &lt;div id="content"&gt;
-   {% block content%}
-       &lt;h1&gt; Page title &lt;/h1&gt;
-       &lt;p&gt; H2O template inheritance is a powerful tool &lt;/p&gt; 
-   {% endblock %}
- &lt;/div&gt;
+<pre><code>
+    <html>
+     <head><title>{%block title %}This is a page title {% endblock %}</title></head>
+     <body>
+     <div id="content">
+       {% block content%}
+           <h1> Page title </h1>
+           <p> H2O template inheritance is a powerful tool </p> 
+       {% endblock %}
+     </div>
 
- &lt;div id="sidebar"&gt;
-   {% block sidebar %}{% endblock %}
- &lt;/div&gt;
- &lt;/body&gt;
-&lt;/html&gt;
+     <div id="sidebar">
+       {% block sidebar %}{% endblock %}
+     </div>
+     </body>
+    </html>
 </code></pre>
 
 <p>As you can see, the base template is a typical web page using a two column layout, 
@@ -208,16 +215,17 @@ we defined two blocks (content, sidebar) and HTML code common across all your pa
 
 <p><em>page.html</em> - to define a template specific of a page.</p>
 
-<pre><code>{% extends 'base.html' %}
+<pre><code>
+    {% extends 'base.html' %}
 
-{% block content %}
-    &lt;h1&gt; extended page &lt;/h1&gt;
-    &lt;p&gt; Body of extended page&lt;/p&gt;
-{% endblock %}
+    {% block content %}
+        <h1> extended page </h1>
+        <p> Body of extended page</p>
+    {% endblock %}
 
-{% block sidebar %}
-    Sidebar contains use links.
-{% endblock %}
+    {% block sidebar %}
+        Sidebar contains use links.
+    {% endblock %}
 </code></pre>
 
 <p>The page.html extends base.html, now you will be able to override any block 
@@ -242,11 +250,12 @@ too</li>
 
 <p>There are a range of option to set up the template system the way you want it.</p>
 
-<pre><code>&lt;?php
-    $h2o = new H2o('template.tpl', array(
-        [option_name] =&gt; [option_value]
-    ));
-?&gt;
+<pre><code>
+    <?php
+        $h2o = new H2o('template.tpl', array(
+            [option_name] => [option_value]
+        ));
+    ?>
 </code></pre>
 
 <h4>loader</h4>
@@ -255,7 +264,7 @@ too</li>
 
 <p><strong>Use file loader [default]</strong></p>
 
-<p><code>$template = new H2o('index.html', array('loader'=&gt;'file');</code></p>
+<p><code>$template = new H2o('index.html', array('loader'=>'file');</code></p>
 
 <p><strong>Advance setup</strong>
     <?php
@@ -268,12 +277,13 @@ too</li>
 <p>You may want to load template from other resource than file then this will be your
 friend. h2o use <code>dict_loader()</code> for testing.</p>
 
-<pre><code>&lt;?php
+<pre><code>
+<?php
     $loader = dict_loader(array(
-        "index.html" =&gt; 'Hello {{ person }}'
+        "index.html" => 'Hello {{ person }}'
     ));
-    $template = new H2o('index.html', array('loader' =&gt; $loader'));
-?&gt;
+    $template = new H2o('index.html', array('loader' => $loader'));
+?>
 </code></pre>
 
 <h4>searchpath</h4>
@@ -284,7 +294,7 @@ friend. h2o use <code>dict_loader()</code> for testing.</p>
 
 <p>You can either explicity set the search path</p>
 
-<p><code>$template = new H2o('index.html', array('searchpath' =&gt; '/sites/common_templates'));</code></p>
+<p><code>$template = new H2o('index.html', array('searchpath' => '/sites/common_templates'));</code></p>
 
 <p>or It will try to find the searchpath for you</p>
 
@@ -297,17 +307,17 @@ caching, you can read more about performance and caching in following sections</
 
 <p>use file cache [default]</p>
 
-<p><code>$template = new H2o('index.html', array('cache'=&gt;'file'));</code></p>
+<p><code>$template = new H2o('index.html', array('cache'=>'file'));</code></p>
 
 <p>use apc cache</p>
 
-<p><code>$template = new H2o('index.html', array('cache'=&gt;'apc'));</code></p>
+<p><code>$template = new H2o('index.html', array('cache'=>'apc'));</code></p>
 
 <p>memcache module not implemented yet</p>
 
 <p>disable caching</p>
 
-<p><code>$template = new H2o('index.html', array('cache'=&gt;false));</code></p>
+<p><code>$template = new H2o('index.html', array('cache'=>false));</code></p>
 
 <h4>cache_dir</h4>
 
@@ -315,11 +325,17 @@ caching, you can read more about performance and caching in following sections</
 
 <p>it will put cached template in same location as that template</p>
 
-<p><code>$template = new H2o('index.html', array('cache_dir'=&gt;'/tmp/cached_templates'));</code></p>
+<p><code>$template = new H2o('index.html', array('cache_dir'=>'/tmp/cached_templates'));</code></p>
 
 <h4>cache_ttl</h4>
 
 <p>how long template cache will be lived (defaults: 1 hour), template fregment cache that is bundled
 in cache extension will use this as default ttl value.</p>
 
-<p><code>$template = new H2o('index.html', array('cache_ttl' =&gt; 3600));</code></p>
+<p><code>$template = new H2o('index.html', array('cache_ttl' => 3600));</code></p>
+
+
+<script type="text/javascript" src="http://softwaremaniacs.org/media/soft/highlight/highlight.js"></script>
+  <script type="text/javascript">
+    hljs.initHighlightingOnLoad.apply(null, hljs.ALL_LANGUAGES);
+  </script>
