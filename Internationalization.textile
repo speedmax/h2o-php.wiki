@@ -42,11 +42,11 @@ h2. Pluralization
 
    $lang = 'de'; // isset($_GET['lang']) ? $_GET['lang'] : 'de'
 
-  $template = new H2o('templates/index.html', array(
-    'i18n' => array('locale' => $lang)
-  )); 
+   $template = new H2o('templates/index.html', array(
+     'i18n' => array('locale' => $lang)
+   )); 
 
-  echo $template->render();
+   echo $template->render();
 ?>
 </code></pre>
 h2. Configuration
