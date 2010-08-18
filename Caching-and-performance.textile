@@ -1,10 +1,20 @@
 <h2>Performance and Caching</h2>
 
+In most cases, h2o is a fast(may not be the fastest) templating system it caches your template as soon it is parse. 
+Performance of your template largely depends on the speed of your application and following.
+ * The size and complexity of your template.
+ * Number of your sub-template (inclusion and inheritance).
+ * Number of variable context lookup.
+
+bq. Speedy tips - fragment cache is your friend
+
 <h2>Template Cache</h2>
-<p>Caching can increase performance since it skips step of inefficient template parsing, 
+<p>Caching a template can increase performance since it skips step of inefficient template parsing, 
 H2o caches the template objects(internal data structure of a template) and bundled
 multiple caching backend includes File, APC and memcache. </p>
-
+<p>Template cache is turn-on by default, template cache is mostly transparent to the user and it will update 
+when you edit your template.
+</p>
 <p>Cached template IS still dynamic which means you can render cached template with different variable context or data set</p>
 
 <h2>Variable cache</h2>
