@@ -16,8 +16,7 @@ H2O template and the engine has small footprint, it compiles into native PHP cod
 H2O template is a text file contains text and h2o syntax, to generate a HTML you can mix HTML with H2O syntax. In addition, H2O is capable of generating close to all kind of text contents such as html, xml, css, javascript, cvs etc...
 
 ''' Example h2o template to output a HTML page'''
-@
-#!text/html
+<code class="text/html">
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
     "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
@@ -38,7 +37,7 @@ H2O template is a text file contains text and h2o syntax, to generate a HTML you
     </div>
 </body>
 </html>
-@
+</code>
 
 [#Example H2O Example] below contains some sample templates and its usage.
 
