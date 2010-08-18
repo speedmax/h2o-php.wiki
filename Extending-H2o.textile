@@ -1,0 +1,42 @@
+h1. Filters
+
+h2. Single filter
+
+<pre><code>
+<?php
+require 'h2o/h2o.php';
+$user = array('name'=>'peter', 'email'=> 'someone@gmail.com');
+echo h2o('{{ user.email | avator | image_tag')->render(compact('user'));
+?>
+
+h2o::addFilter('avator');
+functino avator($email) {
+    return "http://gravator.com/api?email=".md5($email);
+}
+?>
+</code></pre>
+
+h2. Filter collections
+
+If you have a lot of related filters for your application, putting them into a filter collection class can give you better encapsulation and reuse on your methods.
+
+Here is some code example of a Filter collection class, h2o::addFilter() is a static method overloading a few different parameter options, if you pass-in a filter collection then all class methods will become h2o filters. 
+
+<pre><code>
+<?php
+  h2o::addFilter('HtmlFilters');
+  class HtmlFilters extends FilterCollection {
+     function base_url($url) {
+        return $url;
+     }
+     function script_tag($path) {
+        return sprintf('<script type="text/javascript" src="%s.js">', self::base_url($path));
+     }
+     ...
+  }
+?>
+</code></pre>
+h1. Tags
+
+
+h1. Extensions
