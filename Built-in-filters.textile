@@ -97,6 +97,9 @@ h3. e
 
  alias to escape
 
+h3. safe
+
+Marks a string as not requiring further HTML escaping prior to output.
 
 h3. truncate
 
