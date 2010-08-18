@@ -1,17 +1,17 @@
 <link rel="stylesheet" title="Sunburst" href="http://idealian.net/stylesheets/sunburst.css">
 
-h1. H20 Template engine
+h1. H2O Template engine
 
-H2O is markup language for PHP that taken a lot of inspiration from django.
+H2O is markup language for PHP that has taken a lot of inspiration from Django.
 
- * Readable and human friendly syntax.
+ * Readable, human friendly syntax
  * Easy to use and maintain
- * Encourage reuse in templates by template inclusion and inheritance.
- * highly extensible through filters, tags and template extensions.
+ * Encourages reuse in templates by template inclusion and inheritance
+ * Highly extensible through filters, tags and template extensions
  * Bundled rich set of filters and tags for string formatting, HTML helpers and 
-   internationalization. 
+   internationalization
 
-h3. Documentations
+h3. Documentation
 
  * [[Quick start]]
  * [[Built-in filters]]
