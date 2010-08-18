@@ -169,11 +169,10 @@ format a numeric value to currency
 
 h3. date
 
- syntax: date "[datetime_format]"
+ syntax: date(format="Y M d")
+
 Returns a string formatted according to the given format string using the given integer timestamp or the current time if no timestamp is given.
-
- [datetime_format] is the same as PHP date()  function http://www.php.net/date
-
+ where format is the same as PHP date()  function http://www.php.net/date
 
 h3. relative_date
 
