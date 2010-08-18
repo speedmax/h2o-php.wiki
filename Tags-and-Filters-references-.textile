@@ -775,7 +775,7 @@ Converts URLs in plain text into clickable links.
 
 
 
-<script type="text/javascript" src="http://softwaremaniacs.org/media/soft/highlight/highlight.js"></script>
+  <script type="text/javascript" src="http://softwaremaniacs.org/media/soft/highlight/highlight.js"></script>
   <script type="text/javascript">
-    hljs.initHighlightingOnLoad.apply(null, hljs.ALL_LANGUAGES);
+  initHighlightingOnLoad();
   </script>
