@@ -31,9 +31,10 @@ Lets say you have a project object that associated with many tasks, a tasks belo
 </code></pre>
 
 That is awful lot of work 
- 1. for your finger
- 1. for your database to get that full name
- 1. for h2o to perform context lookup to resolve that variable name into the value you want. 
+
+1. for your finger
+1. for your database to get that full name
+1. for h2o to perform context lookup to resolve that variable name into the value you want. 
 
 <b>Variable cache in action</b>
 <pre><code>
