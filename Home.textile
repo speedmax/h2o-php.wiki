@@ -1,4 +1,3 @@
-<link rel="stylesheet" title="Sunburst" href="http://idealian.net/stylesheets/sunburst.css">
 
 h1. H2O Template engine
 
