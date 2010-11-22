@@ -284,11 +284,11 @@ too</li>
 <p><strong>Use dictionary loader</strong></p>
 
 <p>You may want to load templates from resources other than files, in which case 
-then this will be your friend.  H2o uses <code>dict_loader()</code> for testing.</p>
+then this will be your friend.  H2o uses <code>hash_loader()</code> for testing.</p>
 
 <pre><code>
 <?php
-    $loader = dict_loader(array(
+    $loader = hash_loader(array(
         "index.html" => 'Hello {{ person }}'
     ));
     $template = new H2o('index.html', array('loader' => $loader'));
