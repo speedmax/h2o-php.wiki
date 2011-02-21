@@ -330,7 +330,7 @@ h2. with
 
 <pre><code class="django">
  {% with [a_very_long_variable_name] as short_name %}
-   {{ shortcut }}
+   {{ short_name }}
  {% endwith %}
 </code></pre>
  With tag is designed to give you the the ability to create a shortcut variable
