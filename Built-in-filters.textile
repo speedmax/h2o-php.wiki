@@ -7,17 +7,17 @@ h3. lower
 
 convert variable to lower case. 
 
-<code>
+<pre><code class="django">
 {{ 'Upper CASE ' | lower }}
 // outputs "upper case"
-</code>
+</code></pre>
 
 h3. upper 
 
 convert variable to upper case. 
 <pre><code class="django">
 {{ 'lower case' | upper }}
-// outputs "UPPER CASE"
+// outputs "LOWER CASE"
 </code></pre>
 
 h3. capitalize 
