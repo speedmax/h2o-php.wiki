@@ -208,20 +208,21 @@ Block tag provides you the ability to group your template code such as html into
 
 <pre><code class="django">
 
-{% block [unique_name]%} 
+{% block [unique_name] %}
 ...
 {% endblock %}
 </code></pre>
 
-optional syntax, give you the ability to identify a end block, it could help you to read through a clustered template.
+This optional syntax gives you the ability to identify an end block. It could help you to read through a clustered template.
+
 <pre><code class="django">
 
-{% block [unique_name] </code></pre>
+{% block [unique_name] %}
 ...
 {% endblock [unique_name] %}
 </code></pre>
 
-consequently, your child template will inherit all the content of base template, also can override those portion of template. 
+Consequently, your child template will inherit all the content of base template, also can override those portion of template. 
 
 '''block variable'''
 A magic variable "block" will be automatically available inside scope of block.
