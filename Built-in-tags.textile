@@ -175,7 +175,7 @@ Example
 * This is the only way to loop through a list of data, h2o does not support any of the traditional foreach|for|while|do while|while do in computer programming, again for good reasons.
 * Loop variable only works for two level of nested loop, I won't implement them. We are making web pages not 3D games.
 
-*Summery*
+*Summary*
 
 It's a very powerful and easy feature, Just imagine 
   1. you load a SimpleXML with any xml/rss/atom document, and for tag prints em all.
