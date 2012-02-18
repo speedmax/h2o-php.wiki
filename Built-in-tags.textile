@@ -33,7 +33,7 @@ A good usage of branching display content, use white space, comment
 </code></pre>
 
 
-Expression can be join by following keywords 
+Expression can be joined by following keywords 
 <pre>
 and 
 or 
