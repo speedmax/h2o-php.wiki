@@ -79,8 +79,8 @@ Let's say we have a $person data array in our application
 
 <pre><code class="php">
 $persons => array(
-  1 => arary( 'name' => 'Peter White', 'age' => 16 ),
-  2 => arary( 'name' => 'Dr ABC', 'age' => 56 ),
+  1 => array( 'name' => 'Peter White', 'age' => 16 ),
+  2 => array( 'name' => 'Dr ABC', 'age' => 56 ),
 );
 </code></pre>
 
