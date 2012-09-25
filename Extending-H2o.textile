@@ -29,7 +29,7 @@ Here is some code example of a Filter collection class, h2o::addFilter() is a st
      function base_url($url) {
         return $url;
      }
-     function script_tag($path) {
+     static function script_tag($path) {
         return sprintf('<script type="text/javascript" src="%s.js">', self::base_url($path));
      }
      ...
