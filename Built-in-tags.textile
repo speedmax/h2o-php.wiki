@@ -8,20 +8,16 @@ The if tag is very similar to the if statement in computer programming. In h2o y
 variable, string or numbers. It is designed to do simple tests to branch out display content.  
 
 *Syntax*
-<pre><code class="django">
-{% if true  %} 
-
+<pre><code class="django">{% if true %}
+  ...
 {% else %} 
-
-{% endif %} 
-</code></pre> 
-</code></pre>
+  ...
+{% endif %}</code></pre> 
 
 *Example*
 A good usage of branching display content, use white space, comment
 
-<pre><code class="django">
-<div class="person female"> 
+<pre><code class="django"><div class="person female"> 
 
   {% if person.age > 17 %}         {* Adult *} 
     she is a adult lady 
@@ -34,22 +30,18 @@ A good usage of branching display content, use white space, comment
 
 
 Expression can be joined by following keywords 
-<pre>
-and 
+<pre>and 
 or 
 not 
-!         - shortcut to not 
-</pre>
+!         - shortcut to not </pre>
 
 *Comparision* 
-<pre>
-<     - less than 
+<pre><     - less than 
 >     - greater than 
 >=    - equal or greater than 
 <=    - equal or less than 
 ==     - equal 
-!=    - not equal 
-</pre>
+!=    - not equal </pre>
 
 *Limitation*
 Does not support
@@ -66,58 +58,44 @@ bq. loop is a sequence of commands that is executed repeatedly - Wikipedia
 The for tag is a very powerful construct to iterate or loop through the content of a object, regardless if it is an array, a dictionary(hash, keyword indexed array), or an object.
 
 *Syntax*
-<pre><code class="django">
-{% for [key], [item] in [list] %}
-
-{% endfor %}
-</code></pre>
+<pre><code class="django">{% for [key], [item] in [list] %}
+    ...
+{% endfor %} </code></pre>
 
 You can name key and item anything you like.
 
 *Example*
 Let's say we have a $person data array in our application
 
-<pre><code class="php">
-$persons => array(
+<pre><code class="php">$persons => array(
   1 => array( 'name' => 'Peter White', 'age' => 16 ),
   2 => array( 'name' => 'Dr ABC', 'age' => 56 ),
-);
-</code></pre>
+);</code></pre>
 
-<pre><code class="django">
-{% for index, person in persons %}
+<pre><code class="django">{% for index, person in persons %}
   {{ index}}.   {{ person.name }} - {{ person.age }} years old
-{% endfor %}
-</code></pre>
+{% endfor %}</code></pre>
 
 outputs
-<pre>
-1. Peter White - 16 years old
-2. Dr ABC - 56 years old
-</pre>
+<pre>1. Peter White - 16 years old
+2. Dr ABC - 56 years old</pre>
 
 
 Lets have another try...
 
-<pre><code class="php">
-<?php
+<pre><code class="php"><?php
 $keywords = array('SEO friendly', 'markets', 'widget king');
-?>
-</code></pre>
+?></code></pre>
 
-<pre><code class="django">
-<meta name="keywords", value="
+<pre><code class="django"><meta name="keywords", value="
   {% for term in keywords %}
      {{ term }} {%if !loop.last %},{% endif %}
-  {% endfor %}" />
-</code></pre>
+  {% endfor %}" /></code></pre>
 
 The "loop" variable will be discussed later.
 
 Outputs
-<pre><code class="html">
- <meta name="keywords", value="SEO friendly, markets, widget king" />
-</code></pre>
+<pre><code class="html"> <meta name="keywords", value="SEO friendly, markets, widget king" /></code></pre>
 
 
 *Magic loop variable*
@@ -156,11 +134,9 @@ The magic 'loop' variable is similar to the [wiki:H2oReference#cycle cycle tag].
 If you decide to iterate in reverse order, this will be it 
 
 Example
-<pre><code class="django">
- {% for keyword in keywords reversed %}
+<pre><code class="django"> {% for keyword in keywords reversed %}
     // Print out keywords in reversed order
- {% endfor %}
-</code></pre>
+ {% endfor %}</code></pre>
 
 
 *Recommendations*
@@ -181,22 +157,18 @@ It's a very powerful and easy feature, Just imagine
   1. you load a SimpleXML with any xml/rss/atom document, and for tag prints em all.
   2. you load a query a database with either object or aray data, and for tag prints em all.
 
-<pre><code class="php">
-<?php 
+<pre><code class="php"><?php 
  $h2o = new h2o('feed.html');
  $feed = simplexml_load_file('http://www.digg.com/rss/index.xml');
  $h2o->evaluate(compact('feed')); 
-?>
-</code></pre>
+?></code></pre>
 
 H2O template - feed.html
-<pre><code class="django">
-<h1>Feeder : {{ feed.channel.title | capitalized }} </h1>
+<pre><code class="django"><h1>Feeder : {{ feed.channel.title | capitalized }} </h1>
  {% for entry in feed.channel.item %}
         <h3>{{ entry.title | capitalize}}</h3>
         <p>{{ entry.description }}</p>
- {% endfor %}
-</code></pre>
+ {% endfor %}</code></pre>
 
 may be you can already tell what this 8 liner can do,  very nice way to end this, so i will stop right there. 
 
@@ -206,52 +178,38 @@ h2. block
 
 Block tag provides you the ability to group your template code such as html into smaller and manageable chunk. 
 
-<pre><code class="django">
-
-{% block [unique_name] %}
+<pre><code class="django">{% block [unique_name] %}
 ...
-{% endblock %}
-</code></pre>
+{% endblock %}</code></pre>
 
 This optional syntax gives you the ability to identify an end block. It could help you to read through a clustered template.
 
-<pre><code class="django">
-
-{% block [unique_name] %}
+<pre><code class="django">{% block [unique_name] %}
 ...
-{% endblock [unique_name] %}
-</code></pre>
+{% endblock [unique_name] %}</code></pre>
 
 Consequently, your child template will inherit all the content of base template, also can override those portion of template. 
 
 '''block variable'''
 A magic variable "block" will be automatically available inside scope of block.
-<pre><code class="django">
-
-  block.depth          //  depth of current block
+<pre><code class="django">  block.depth          //  depth of current block
   block.name           //  name of block
-  block.super          //  content of parent block
-</code></pre>
+  block.super          //  content of parent block</code></pre>
 
 Base template
-<pre><code class="django">
-
-{% block javascripts %}
+<pre><code class="django">{% block javascripts %}
    <script src="script1.js"></script>
    <script src="script2.js"></script>
-{% endblock %}
-</code></pre>
+{% endblock %}</code></pre>
 
 Child template
 
-<pre><code class="django">
-{% extends 'base.html' %}
+<pre><code class="django">{% extends 'base.html' %}
 
 {% block javascripts %}
     {{ block.super }}
     <script src="script3.js"></script>
-{% endblock %}
-</code></pre>
+{% endblock %}</code></pre>
 
 This is a example that you can take advantage of blocks to extend your template on the fly.(include new javascript) 
 
@@ -266,50 +224,39 @@ This is a example that you can take advantage of blocks to extend your template 
 
 h2. extends
 
-<pre><code class="django">
-{% extends "[path to base template]" %}
-</code></pre> 
+<pre><code class="django">{% extends "[path to base template]" %}</code></pre> 
 
 extends tag tells h2o template engine current document extends from a base template, so all previously defined block will be inherited and can be override. this is very similar to the principle of object oriented programming, anyone who has OO experience will feel right at home, Otherwise, don't worry and here is a example.
 
 base template (base.html)
 
-<pre><code class="django">
-{% block person %}
+<pre><code class="django">{% block person %}
    <p> My name is Peter Wacko</p>
-   <p> this is coming from {{ block.name }} </p>
-{% endblock %}
+   <p> this is coming from {{ block.name }} </p>{% endblock %}
 
-{% block address %}
-   <address>
+{% block address %}   <address>
       <p>18, St Peter Road, NSW 2007, Australia</p>
    </address>
-{% endblock %}
-</code></pre>
+{% endblock %}</code></pre>
 
 
 child template(child.html)
 
-<pre><code class="django">
-{% extends "base.html" %}
+<pre><code class="django">{% extends "base.html" %}
 
 {% block person %}
  {{ block.super }}
 
  <p>I have wide range of hobbies such as swimming, watching tv and shopping... </p>
-{% endblock %}
-</code></pre>
+{% endblock %}</code></pre>
 
 **Explanation**
 As you can see, base template defined a block (person), as child template extends parent block all block previously defined 
 will be inherited.
 
-
-
 **Deep inheritance**
 You can have deeper inheritance like following, this is also a good example.
-<pre><code>
-base.html 
+<pre><code>base.html 
 section.html ( extends base.html )
 page.html ( extends section.html )
 </code></pre>
@@ -329,28 +276,21 @@ Since it could potentially lead to confusion and unnecessary overhead, so it is 
 
 h2. with
 
-<pre><code class="django">
- {% with [a_very_long_variable_name] as short_name %}
+<pre><code class="django"> {% with [a_very_long_variable_name] as short_name %}
    {{ short_name }}
- {% endwith %}
-</code></pre>
+{% endwith %}</code></pre>
  With tag is designed to give you the the ability to create a shortcut variable
 
 Let's say you have a variable in PHP
-{{{
-#!text/x-php
-$galleries => array( 
-                 0 => array('Picture' => array('name' => 'name of 1st picture', 'url' => 'http://domain.com/logo.gif'), 
-                 1 => array('Picture' => array('name' => 'name of 2nd picture', 'url' => 'http://domain.com/peter.jpeg'),
-                 );             
-</code></pre>
+<pre><code class="django">$galleries => array( 
+    0 => array('Picture' => array('name' => 'name of 1st picture', 'url' => 'http://domain.com/logo.gif'), 
+    1 => array('Picture' => array('name' => 'name of 2nd picture', 'url' => 'http://domain.com/peter.jpeg'),
+);</code></pre>
 
 With tag give you a nice shortcut
-<pre><code class="django">
- {% with galleries.first.Picture as picture %}
+<pre><code class="django"> {% with galleries.first.Picture as picture %}
     <a href="{{ picture.url }}">{{ picture.name }}</a>
- {% endwith %}
-</code></pre>
+ {% endwith %}</code></pre>
 Note: List.first, List.last is shortcut provided by H2O engine to access first and last object inside a list.
 
 
@@ -362,28 +302,23 @@ Note: List.first, List.last is shortcut provided by H2O engine to access first a
 h2. cycle
 
 Syntax:
- {% cycle [value1], [value2] %}
+<pre><code class="django"> {% cycle [value1], [value2] %}</code></pre>
 
 if value contains non alpha numeric character, it is recommended to put quotes (") outside them
-<pre><code class="django">
- {% cycle "#fffff", "#00000" %}
- </code></pre>
+<pre><code class="django">{% cycle "#fffff", "#00000" %} </code></pre>
 
 
 cycle tag is usually used inside a loop(for tag) , can cycle through a sequence of values.
 
 Alternative highlighting for table rows couldn't be easier.
-<pre><code class="django">
-<table>
-{% for person in persons
- <tr style="background:{% cycle red, black %}>
-     <td>{{ person.name }}</td> <td>{{ person.address }}</td>
- </td>
+<pre><code><table>
+{% for person in persons %}
+<tr style="background:{% cycle red, black %}>
+    <td>{{ person.name }}</td> 
+    <td>{{ person.address }}</td>
+</tr>
 {% endfor %}
-</table>
-</code></pre>
-
-
+</table></code></pre>
 
 h2. debug
 
@@ -392,35 +327,26 @@ Debug tag is a very handy utility to inspect the content of a variable, unspecif
 Syntax: {% debug [optional variable] %}
 
 if you are not sure what variable is in template just do a
-<pre><code class="django">
- {% debug %}
-</code></pre>
+<pre><code class="django">{% debug %}</code></pre>
 
 if you are not sure the data structure 
 
-<pre><code class="django">
-{% for person in persons %}
-   {% debug person %}
-{% endfor %}
-</code></pre>
-
-
+<pre><code class="django">{% for person in persons %}
+    {% debug person %}
+{% endfor %}</code></pre>
 
 h2. comment
 
 When you want to comment out a portion of template. This is a alternative syntax for multi line comments.
-<pre><code class="django">
-{% comment %}
- <div id="experimental-stuff"> 
-   ....
- </div>
-{% endcomment %}
-</code></pre>
-
+<pre><code class="django">{% comment %}
+<div id="experimental-stuff"> 
+  ....
+</div>
+{% endcomment %}</code></pre>
 
 h2. now
 
-Syntax : {% now "[optional time_format]" %}
+<pre><code class="django">{% now "[optional time_format]" %}</code></pre>
 
 
 Now tag outputs the current time, you can pass in a time format string to customize time format, time format string is same as date function in PHP, http://www.php.net/date
