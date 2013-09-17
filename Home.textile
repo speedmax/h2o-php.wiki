@@ -1,4 +1,3 @@
-
 h1. H2O Template engine
 
 H2O is markup language for PHP that has taken a lot of inspiration from Django.
@@ -9,6 +8,10 @@ H2O is markup language for PHP that has taken a lot of inspiration from Django.
  * Highly extensible through filters, tags and template extensions
  * Bundled rich set of filters and tags for string formatting, HTML helpers and 
    internationalization
+
+h3. Author
+
+H2o Template is written by [Taylor Luk](http://taylorluk.com) from [Issue app](http://issueapp.com)
 
 h3. Documentation
 
