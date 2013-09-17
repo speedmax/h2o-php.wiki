@@ -11,7 +11,7 @@ H2O is markup language for PHP that has taken a lot of inspiration from Django.
 
 h3. Author
 
-H2o Template is written by "Taylor Luk":http://taylorluk.com from "Issue app":http://issueapp.com
+H2o Template is written by "Taylor Luk":http://taylorluk.com from "Issue":http://issueapp.com
 
 h3. Documentation
 
